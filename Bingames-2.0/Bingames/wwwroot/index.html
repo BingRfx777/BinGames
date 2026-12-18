@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d22">
+<title>Bingames | Game Lobby</title>
+<link rel="stylesheet" href="assets/lobby.css">
+<link rel="stylesheet" href="assets/club.css">
+<meta name="description" content="Play free Spades, word games and virtual-credit slots at Bingames. Compete in daily skill challenges and weekly leaderboards.">
+</head>
+<body>
+<a class="skip" href="#games">Skip to games</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Bingames home"><span class="brand-icon" aria-hidden="true">B<span>♦</span></span><span class="brand-name">BING<span>AMES</span><small>THE GAME CLUB</small></span></a>
+    <nav class="club-nav" aria-label="Main navigation"><a class="nav-active" href="#games">Games</a><a href="#daily">Daily challenges</a><a href="#tournament">Tournament</a></nav>
+<button class="profile-button" id="profileButton" type="button"><span id="navAvatar" class="nav-avatar" aria-hidden="true">♠</span><span id="navName">Create profile</span></button>
+  </div>
+</header>
+<main class="wrap club-main" id="main">
+  <section class="club-hero" aria-labelledby="welcome-title">
+    <div class="hero-copy">
+      <p class="hero-kicker">YOUR GAME CLUB</p>
+      <h1 id="welcome-title">Welcome to<br><em>Bingames.</em></h1>
+      <p>Play your favorite games, solve daily challenges, and compete for the weekly crown.</p>
+      <div class="hero-actions"><a class="play hero-cta" href="#games">Explore games <span aria-hidden="true">→</span></a><a class="outline-btn" href="#daily">Today's challenges</a></div>
+    </div>
+    <aside class="player-summary" aria-label="Your club profile">
+      <div class="summary-top"><div class="summary-avatar" id="heroAvatar" aria-hidden="true">♠</div><div><span class="summary-label">PLAYER PROFILE</span><h2 id="heroName">Welcome, guest</h2></div></div>
+      <div class="summary-rank"><span aria-hidden="true">♛</span><div><span class="summary-label">CLUB RANK</span><strong id="heroTier">Not ranked yet</strong></div></div>
+      <div class="summary-stats"><div><span>Total points</span><strong id="heroPoints">—</strong></div><div><span>Days played</span><strong id="heroDays">—</strong></div></div>
+      <button id="heroProfile" class="summary-action" type="button">Create free profile <span aria-hidden="true">→</span></button>
+    </aside>
+  </section>
+  <p id="clubStatus" class="club-status" role="status" hidden></p>
+  <section class="library" id="games" aria-labelledby="game-title">
+    <div class="section-head"><h2 id="game-title">Choose your game</h2><span class="game-count">Free to play · No downloads</span></div>
+    <div class="game-grid">
+      <article class="game-card spades">
+        <a class="art art-spades" href="spades/index.html" aria-label="Open BingSpades">
+          <span class="art-glow" aria-hidden="true"></span>
+          <div class="table-ring" aria-hidden="true"></div>
+          <div class="playing-cards" aria-hidden="true">
+            <div class="playing-card pc-left"><span>K<span>♣</span></span><b>♣</b><span class="bottom-rank">K<span>♣</span></span></div>
+            <div class="playing-card pc-right red"><span>Q<span>♥</span></span><b>♥</b><span class="bottom-rank">Q<span>♥</span></span></div>
+            <div class="playing-card pc-front"><span>A<span>♠</span></span><b>♠</b><span class="bottom-rank">A<span>♠</span></span></div>
+          </div>
+          <span class="art-label">THE ROYAL TABLE</span>
+        </a>
+        <div class="card-content"><div class="card-top"><div><p class="category">CARD GAME</p><h3>BingSpades</h3></div><span class="game-icon" aria-hidden="true">♠</span></div>
+          <p class="description">Bid, strategize and outplay your opponents in classic Spades.</p>
+          <div class="modes"><span><i></i> Solo vs. Expert AI</span><span><i></i> Multiplayer</span></div>
+          <a class="play" href="spades/index.html">Play BingSpades <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="game-card words">
+        <a class="art art-words" href="words/index.html" aria-label="Open BingWords">
+          <div class="word-board" aria-hidden="true"></div>
+          <div class="tile-row" aria-hidden="true"><div class="letter">W<small>4</small></div><div class="letter">O<small>1</small></div><div class="letter">R<small>1</small></div><div class="letter">D<small>2</small></div><div class="letter">S<small>1</small></div></div>
+          <div class="loose-tile one" aria-hidden="true">B<small>3</small></div><div class="loose-tile two" aria-hidden="true">G<small>2</small></div>
+          <span class="art-label">THE WORD CHALLENGE</span>
+        </a>
+        <div class="card-content"><div class="card-top"><div><p class="category">WORD GAME</p><h3>BingWords</h3></div><span class="game-icon word-icon" aria-hidden="true">W</span></div>
+          <p class="description">Build connected words, find clever combinations and score big.</p>
+          <div class="modes"><span><i></i> Solo vs. Computer</span><span><i></i> Multiplayer</span></div>
+          <a class="play" href="words/index.html">Play BingWords <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="game-card slots">
+        <a class="art art-slots" href="slots/index.html" aria-label="Open BingSlots">
+          <div class="slot-machine" aria-hidden="true">
+            <div class="slot-crown">♛</div><div class="slot-top">ROYAL NIGHTS</div>
+            <div class="slot-reels"><div>7</div><div>7</div><div>7</div></div>
+            <div class="slot-bottom"><span></span><span></span><span></span></div>
+          </div>
+          <span class="art-label">ROYAL NIGHTS</span>
+        </a>
+        <div class="card-content"><div class="card-top"><div><p class="category">SLOT SIMULATION</p><h3>BingSlots</h3></div><span class="game-icon" aria-hidden="true">♛</span></div>
+          <p class="description">Spin the reels and explore bonus spins and virtual jackpots.</p>
+          <div class="modes"><span><i></i> Free play</span><span><i></i> Virtual credits</span></div>
+          <a class="play" href="slots/index.html">Play BingSlots <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="club-sections">
+    <section class="club-panel daily-panel" id="daily" aria-labelledby="daily-title">
+      <div class="club-panel-heading"><div><p class="category">SKILL CHALLENGES</p><h2 id="daily-title">Today's challenges</h2><p>Two new puzzles each day. Earn up to 1,000 club points.</p></div><span class="calendar-mark" aria-hidden="true">✦</span></div>
+      <div class="daily-date"><span id="dailyDate">Connecting…</span><span>Resets at midnight UTC</span></div>
+      <div class="challenge-list">
+        <article class="challenge-row"><span class="challenge-icon challenge-spades" aria-hidden="true">♠</span><div class="challenge-info"><h3>Spades strategy</h3><p>Identify the winning card in 5 tricks.</p><span class="challenge-score" id="spadesScore">Up to 500 points</span></div><button class="challenge-button" id="startSpades" type="button" disabled>Play</button></article>
+        <article class="challenge-row"><span class="challenge-icon challenge-words" aria-hidden="true">W</span><div class="challenge-info"><h3>Word scramble</h3><p>Unscramble 5 words using clues.</p><span class="challenge-score" id="wordsScore">Up to 500 points</span></div><button class="challenge-button" id="startWords" type="button" disabled>Play</button></article>
+      </div>
+      <div class="daily-progress"><span id="dailyProgressLabel">0 of 2 completed</span><div class="progress-track" role="progressbar" aria-label="Daily challenges completed" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" id="dailyProgress"><div id="dailyBar"></div></div></div>
+    </section>
+    <section class="club-panel tournament-panel" id="tournament" aria-labelledby="tournament-title">
+      <div class="club-panel-heading"><div><p class="category">WEEKLY COMPETITION</p><h2 id="tournament-title">Royal Challenge</h2><p>Daily puzzle points count toward the weekly ranking.</p></div><span class="calendar-mark crown-mark" aria-hidden="true">♛</span></div>
+      <div class="daily-date"><span id="weekRange">This week</span><button type="button" id="refreshLeaderboard" class="text-button">Refresh</button></div>
+      <div class="your-standing"><span>Your position</span><strong id="myStanding">—</strong><span id="myWeekScore">0 points</span></div>
+      <div class="leaderboard" id="leaderboard" aria-live="polite"><div class="empty-board"><span aria-hidden="true">♛</span><p>Loading the leaderboard…</p></div></div>
+      <p class="competition-note">Free entry · Skill points only · No cash prizes</p>
+    </section>
+  </div>
+  <section class="ranks-panel" aria-labelledby="rank-title">
+    <div class="section-head"><div><h2 id="rank-title">Club ranks</h2><p>Build your lifetime rank by completing daily challenges.</p></div></div>
+    <div class="rank-grid" aria-label="Lifetime rank point thresholds">
+      <div class="rank-card bronze"><span aria-hidden="true">♜</span><strong>Bronze</strong><small>0 pts</small></div>
+      <div class="rank-card silver"><span aria-hidden="true">♜</span><strong>Silver</strong><small>1,500 pts</small></div>
+      <div class="rank-card gold"><span aria-hidden="true">♛</span><strong>Gold</strong><small>4,000 pts</small></div>
+      <div class="rank-card platinum"><span aria-hidden="true">♛</span><strong>Platinum</strong><small>8,000 pts</small></div>
+      <div class="rank-card diamond"><span aria-hidden="true">♦</span><strong>Diamond</strong><small>12,000 pts</small></div>
+      <div class="rank-card royal"><span aria-hidden="true">♚</span><strong>Royal Champion</strong><small>20,000 pts</small></div>
+    </div>
+  </section>
+  <div class="club-note"><span aria-hidden="true">♦</span><p>All games are free to play. BingSlots uses virtual credits only, with no cash prizes.</p></div>
+</main>
+<footer class="wrap footer"><span>© 2026 Bingames</span><span>Play for fun · Skill points have no cash value</span></footer>
+<dialog id="profileDialog" class="club-dialog" aria-labelledby="profileTitle">
+  <form id="profileForm">
+    <div class="dialog-top"><div><p class="category">THE GAME CLUB</p><h2 id="profileTitle">Create your profile</h2></div><button type="button" class="close-dialog" id="profileClose" aria-label="Close profile">×</button></div>
+    <p class="dialog-help">Choose a public display name and avatar. Your profile stays with this browser; no password is required.</p>
+    <label for="profileName">Display name</label><input id="profileName" name="name" required minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter your nickname">
+    <fieldset class="avatar-field"><legend>Choose avatar</legend><div id="avatarOptions" class="avatar-options"></div></fieldset>
+    <p id="profileError" role="alert" class="inline-error"></p>
+    <div class="dialog-actions"><button type="button" id="deleteProfile" class="delete-btn" hidden>Delete profile</button><button type="submit" id="saveProfile" class="play">Save profile</button></div>
+  </form>
+</dialog>
+<dialog id="challengeDialog" class="club-dialog quiz-dialog" aria-labelledby="challengeTitle">
+  <div class="dialog-top"><div><p class="category" id="challengeType">DAILY CHALLENGE</p><h2 id="challengeTitle">Challenge</h2></div><button type="button" class="close-dialog" id="challengeClose" aria-label="Close challenge">×</button></div>
+  <div id="quizBody"></div>
+  <p id="challengeError" role="alert" class="inline-error"></p>
+  <div class="dialog-actions"><button type="button" class="outline-btn" id="quizBack">Back</button><button type="button" class="play" id="quizNext">Next</button></div>
+</dialog>
+<script src="assets/club.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* Bingames 2.0 — game club and responsive dashboard */
+:root{--ink:#faf5ed;--muted:#c6b8d1;--gold:#efca84;--panel:#241a31;--line:#554359;--violet:#8c5db8}
+html{scroll-padding-top:22px}
+body{background:radial-gradient(ellipse 95% 48% at 80% 0%,#463058 0%,#21132f 42%,#100b19 78%);background-attachment:fixed}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe1a3;outline-offset:3px}
+button.play{font-size:14px}
+[hidden]{display:none!important}
+.header-inner{height:82px;gap:24px}
+.club-nav{display:flex;align-items:center;gap:27px;margin-left:auto}
+.club-nav a{color:#c8b9d2;border:0;padding:27px 0 25px;white-space:nowrap;font-size:14px}
+.club-nav a.nav-active,.club-nav a:hover{color:#f4d69f}
+.club-nav a.nav-active{box-shadow:inset 0 -2px #f2c57c}
+.profile-button{display:flex;align-items:center;gap:9px;padding:7px 13px 7px 7px;border-radius:25px;background:#342344;border:1px solid #bf9d6b55;color:#f3debb;font-weight:600;max-width:200px;white-space:nowrap}
+.profile-button:hover{background:#463052}
+.profile-button #navName{overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.nav-avatar{border-radius:50%;height:29px;width:29px;flex:none;display:grid;place-items:center;background:#ecc17f;color:#24142d;font:22px/1 Georgia,serif}
+.club-main{padding-bottom:1px}
+.club-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:35px;align-items:center;position:relative;margin:28px 0 34px;padding:36px 42px;overflow:hidden;border:1px solid #b6926155;border-radius:22px;background:radial-gradient(ellipse at 77% 15%,#69465366,transparent 53%),linear-gradient(125deg,#352044,#24162e 54%,#422947);box-shadow:0 18px 45px #07040c70}
+.club-hero::before{content:"";position:absolute;inset:11px;border:1px solid #d4b36820;border-radius:14px;pointer-events:none}
+.club-hero::after{content:"♠";position:absolute;font:480px/.8 Georgia,serif;right:280px;top:-24px;transform:rotate(-16deg);color:#e2bd8020;pointer-events:none;text-shadow:0 0 40px #e2bd8011}
+.hero-copy,.player-summary{position:relative;z-index:1}
+.hero-kicker{margin:0 0 10px;color:#e7c181;font-weight:700;font-size:11px;letter-spacing:.18em}
+.hero-copy h1{font:400 clamp(43px,5.1vw,70px)/.99 Georgia,serif;letter-spacing:-.035em;color:#fff3e0;margin:0}
+.hero-copy h1 em{font-style:normal;color:#e9c582}
+.hero-copy>p:not(.hero-kicker){max-width:530px;margin:18px 0 24px;font-size:17px;line-height:1.55;color:#ded0e8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-cta{min-width:165px}
+.outline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 16px;border:1px solid #ba996d88;border-radius:9px;background:#27192e80;color:#e9c994;font-weight:650;font-size:14px;text-decoration:none}
+.outline-btn:hover{background:#50365c}
+.player-summary{padding:22px;background:linear-gradient(140deg,#1e1229eb,#2e1b36e6);border:1px solid #e1bd7760;border-radius:17px;box-shadow:0 15px 26px #0c0714a0}
+.summary-top{display:flex;gap:13px;align-items:center}
+.summary-avatar{width:54px;height:54px;flex:none;display:grid;place-items:center;font:36px/1 Georgia,serif;border-radius:50%;background:linear-gradient(145deg,#ffe2a6,#a97732);color:#331a3c;border:1px solid #f7d79e;box-shadow:0 5px 20px #0d0814a0}
+.summary-label{color:#d1b28c;font-weight:650;font-size:10px;letter-spacing:.11em}
+.summary-top h2{margin:2px 0 0;font:400 23px/1.15 Georgia,serif;overflow-wrap:anywhere}
+.summary-rank{margin-top:19px;display:flex;gap:11px;align-items:center;border:1px solid #b99a633e;background:#b4915811;border-radius:10px;padding:11px 12px}
+.summary-rank>span{color:#eac782;font:29px/1 Georgia,serif}
+.summary-rank strong{display:block;font-weight:600;font-size:14px;margin-top:2px;color:#f0d4a5}
+.summary-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
+.summary-stats>div{padding:10px 12px;border-radius:8px;background:#21152bf0;border:1px solid #a17eaa33}
+.summary-stats span{display:block;white-space:nowrap;font-size:11px;color:#bfb0ca}
+.summary-stats strong{font:400 25px/1.3 Georgia,serif;color:#ffebc2}
+.summary-action{width:100%;display:flex;justify-content:space-between;align-items:center;color:#eed0a0;background:transparent;border:0;padding:3px 0 0;font-size:14px;font-weight:650}
+.summary-action:hover{color:#fff2cd}
+.club-status{background:#2b2038;border:1px solid #9d735b75;border-radius:10px;padding:12px 16px;margin:-15px 0 22px;color:#e6c3a6}
+.library,.club-panel,.ranks-panel{scroll-margin-top:12px}
+.game-card{box-shadow:0 10px 25px #07030e70}
+.game-card .art{height:232px}
+.game-card .description{min-height:44px}
+.game-card .card-content{padding:23px}
+.club-sections{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;align-items:start}
+.club-panel{padding:23px;border:1px solid #58445d;border-radius:17px;background:linear-gradient(145deg,#2b203b,#1b1428);box-shadow:0 13px 28px #08050c55;min-width:0}
+.club-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.club-panel-heading h2{margin:0;color:#fff3e0;font:400 28px/1.15 Georgia,serif;letter-spacing:-.025em}
+.club-panel-heading p:not(.category){color:#c6b8d1;margin:8px 0 0;line-height:1.45;font-size:13px}
+.calendar-mark{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:13px;background:#e1b97721;border:1px solid #c5a36d4d;color:#e9c584;font-size:27px}
+.daily-date{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#baa9c4;font-size:12px;padding:14px 0 10px;border-bottom:1px solid #72587744;margin-bottom:5px}
+.challenge-list{display:grid;gap:10px;margin:14px 0 18px}
+.challenge-row{display:flex;align-items:center;gap:13px;padding:12px;border-radius:11px;background:#170f24b3;border:1px solid #674d7155}
+.challenge-icon{display:grid;place-items:center;width:47px;height:47px;flex:none;color:#f9db9e;font:400 29px/1 Georgia,serif;border-radius:10px}
+.challenge-spades{background:linear-gradient(135deg,#31594c,#193a32);border:1px solid #bacb9a45}
+.challenge-words{background:linear-gradient(135deg,#61407b,#38234c);border:1px solid #cba6e54a}
+.challenge-info{flex:1;min-width:0}
+.challenge-info h3{margin:0;font-size:15px;font-weight:650;color:#fae9d1}
+.challenge-info p{margin:3px 0;font-size:12px;line-height:1.4;color:#c0b0cb}
+.challenge-score{color:#d7b579;font-size:11px;font-weight:600}
+.challenge-button{align-self:center;border:1px solid #ecc98c8c;color:#fae7c7;background:#694a3855;border-radius:8px;font-weight:650;padding:8px 13px;white-space:nowrap;min-width:65px}
+.challenge-button:not(:disabled):hover{background:#ba93545e}
+.daily-progress{display:grid;gap:8px;color:#cbbbd4;font-size:12px}
+.progress-track{height:7px;border-radius:10px;background:#140c1e;overflow:hidden}
+.progress-track>div{width:0%;height:100%;border-radius:10px;background:linear-gradient(90deg,#ae813a,#f1d7a3);transition:width .25s}
+.text-button{background:none;border:0;color:#e6c28a;font-size:12px;font-weight:650;padding:3px}
+.text-button:hover{text-decoration:underline}
+.your-standing{margin:12px 0 9px;padding:10px 13px;display:flex;align-items:center;gap:10px;border-radius:9px;border:1px solid #c0a17145;background:#d5b57212;font-size:12px;color:#d1c0dc}
+.your-standing strong{font-size:18px;color:#f6dba6}
+.your-standing span:last-child{margin-left:auto;color:#e8c78f}
+.leaderboard{min-height:130px}
+.empty-board{display:grid;place-items:center;align-content:center;min-height:123px;text-align:center;padding:10px 20px;color:#bbaac7;font-size:13px}
+.empty-board>span{font-size:28px;color:#c5a06b7d}
+.empty-board p{margin:5px 0}
+.leader-row{display:grid;grid-template-columns:29px 28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 4px;border-bottom:1px solid #63516b33;font-size:13px}
+.leader-row.me{background:#e2c17b12;border-radius:7px}
+.leader-rank{color:#d1b887;font-weight:700;text-align:center}
+.leader-avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:18px;color:#f1d798;background:#5b4161}
+.leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e9deee}
+.leader-points{color:#efce92;font-weight:700;white-space:nowrap}
+.competition-note{margin:12px 0 0;border-top:1px solid #72587744;padding-top:11px;font-size:11px;color:#b3a5be}
+.ranks-panel{margin-top:29px;border:1px solid #56455c;border-radius:16px;padding:22px;background:linear-gradient(135deg,#291e34,#1d1529)}
+.ranks-panel .section-head{margin-bottom:18px}
+.ranks-panel .section-head p{font-size:13px;color:#c2b4cd;margin:5px 0 0}
+.rank-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.rank-card{background:#171021;border:1px solid #775e754a;border-radius:10px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:center;padding:14px 7px;min-height:110px}
+.rank-card span{font:36px/.95 Georgia,serif;color:var(--rank);text-shadow:0 0 14px color-mix(in srgb,var(--rank),transparent 80%)}
+.rank-card strong{color:#f1e6ec;font-size:12px;line-height:1.2}
+.rank-card small{color:#c1afc9;font-size:11px}
+.rank-card.bronze{--rank:#c68d61}.rank-card.silver{--rank:#bac1d4}.rank-card.gold{--rank:#f1c970}.rank-card.platinum{--rank:#a6decc}.rank-card.diamond{--rank:#aab4ff}.rank-card.royal{--rank:#efd08e;background:#312039;border-color:#b9956177}
+.club-dialog{width:min(512px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:25px;border:1px solid #b893626e;border-radius:18px;background:linear-gradient(135deg,#342345,#1e142b);color:#fff2e4;box-shadow:0 15px 80px #000b}
+.club-dialog::backdrop{background:#0c0613bf;backdrop-filter:blur(4px)}
+.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:13px}
+.dialog-top h2{font:400 29px/1.2 Georgia,serif;margin:2px 0}
+.close-dialog{border:1px solid #9b80a33a;background:#23172d;color:#eddfef;border-radius:8px;width:35px;height:35px;line-height:1;font-size:25px;flex:none}
+.dialog-help{margin:0 0 18px;color:#d3c4df;font-size:14px}
+.club-dialog label,.avatar-field legend{display:block;margin:0 0 7px;font-weight:650;font-size:14px;color:#e7d5e8}
+.club-dialog input:not([type=radio]){display:block;width:100%;padding:12px 14px;border:1px solid #7b6486;border-radius:9px;background:#1a1027;color:#fff8ee;outline-offset:2px}
+.avatar-field{padding:0;border:0;margin:18px 0 0;min-width:0}
+.avatar-options{display:flex;gap:7px;flex-wrap:wrap}
+.avatar-option{display:block;position:relative}
+.avatar-option input{position:absolute;opacity:0;width:1px;height:1px}
+.avatar-option span{display:grid;place-items:center;background:#251a35;border:1px solid #806888;border-radius:10px;width:45px;height:45px;font:28px/1 Georgia,serif;color:#eacb91;cursor:pointer}
+.avatar-option input:checked+span{background:#d9b673;color:#301c3a;border-color:#fff3c7;box-shadow:0 0 0 2px #d7ad6c59}
+.avatar-option input:focus-visible+span{outline:3px solid #fff0cd;outline-offset:2px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;align-items:center}
+.dialog-actions .play{min-width:112px;justify-content:center}
+.delete-btn{margin-right:auto;border:none;background:transparent;color:#e8a1a5;padding:8px 0;text-decoration:underline;font-size:13px}
+.inline-error{min-height:20px;margin:12px 0 0;font-size:13px;color:#ffb9bc}
+.quiz-status{color:#d0b780;font-size:13px;margin:4px 0 9px}
+.quiz-prompt{font:400 26px/1.22 Georgia,serif;margin:7px 0}
+.quiz-detail{font-size:15px;margin:10px 0 18px;color:#d9c8dd}
+.quiz-choices{display:grid;gap:8px;border:none;margin:0;padding:0;min-width:0}
+.quiz-option{position:relative;margin:0!important}
+.quiz-option input{position:absolute;opacity:0;width:1px;height:1px}
+.quiz-option span{display:block;background:#1a1028;border:1px solid #776280;padding:12px 15px;border-radius:9px;font-size:16px;color:#f7e9de;cursor:pointer}
+.quiz-option input:checked+span{border-color:#f0d08a;background:#5b4538;color:#fff1cb;box-shadow:inset 3px 0 #e5b96c}
+.quiz-option input:focus-visible+span{outline:3px solid #ffe7a8;outline-offset:2px}
+.quiz-answer-list{display:grid;gap:8px;padding:0;list-style:none;margin:12px 0}
+.quiz-answer-list li{font-size:13px;padding:10px;border:1px solid #a188ab3d;border-radius:8px;background:#21142c;line-height:1.4}
+.quiz-answer-list strong{display:block;color:#f2d7a8}
+.quiz-answer-list .correct strong{color:#a5dfb9}
+.quiz-result{text-align:center;padding:10px;font:400 42px/1.1 Georgia,serif;color:#f4d49a}
+.quiz-result-note{text-align:center;color:#dacbe3;font-size:14px}
+@media(max-width:1000px){.club-nav{gap:16px}.club-hero{padding:30px;gap:20px;grid-template-columns:minmax(0,1fr) minmax(260px,300px)}.game-card .art{height:206px}.game-card .card-content{padding:18px}.club-sections{gap:14px}.club-panel{padding:17px}.challenge-row{gap:9px;padding:10px}.challenge-icon{width:39px;height:39px}.club-status{font-size:13px}}
+@media(max-width:800px){.header-inner{height:auto;min-height:80px;flex-wrap:wrap;gap:8px 14px;padding-block:14px 0}.club-nav{order:3;width:100%;justify-content:space-between;margin:0}.club-nav a{padding:10px 0;font-size:13px}.profile-button{margin-left:auto}.club-hero{grid-template-columns:1fr minmax(235px,280px);padding:26px;gap:17px}.hero-copy h1{font-size:45px}.hero-copy>p:not(.hero-kicker){font-size:15px}.hero-actions{gap:8px}.club-sections{grid-template-columns:1fr}.rank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-card .art{height:220px}}
+@media(max-width:550px){.header-inner{padding-top:12px}.profile-button{max-width:140px;padding-right:9px}.profile-button #navName{font-size:12px}.nav-avatar{width:26px;height:26px;font-size:19px}.club-hero{display:block;padding:24px 20px;margin:20px 0 27px}.club-hero::after{right:-45px;font-size:355px;top:-30px}.hero-copy h1{font-size:43px}.hero-actions{gap:8px}.hero-cta{min-width:0}.hero-actions a{font-size:13px;padding:10px 12px}.player-summary{margin-top:24px;padding:16px}.summary-avatar{width:47px;height:47px;font-size:32px}.summary-stats{margin:13px 0}.game-count{font-size:11px;text-align:right}.game-card .art{height:224px}.game-card .card-content{padding:20px}.club-panel{padding:17px}.club-panel-heading h2{font-size:26px}.daily-date{font-size:11px}.challenge-info p{font-size:11px}.challenge-row{padding:11px 8px}.challenge-button{min-width:52px;padding:8px 10px;font-size:12px}.rank-card{min-height:100px}.rank-card strong{font-size:11px}.rank-grid{gap:7px}.ranks-panel{padding:17px}.club-dialog{padding:18px}.avatar-option span{height:40px;width:40px}}
+@media(prefers-reduced-motion:reduce){.progress-track>div{transition:none}}
