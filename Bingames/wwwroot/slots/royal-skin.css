@@ -1,0 +1,354 @@
+/* BINGSLOTS — Elegance skin. Load AFTER styles.css. */
+:root {
+  --bg:#100817;
+  --panel:#21102e;
+  --panel2:#170c20;
+  --line:#604365;
+  --gold:#c9a25e;
+  --gold-light:#fce8b4;
+  --ink:#fff5e9;
+  --muted:#c8b8d1;
+  --green:#91e2b7;
+  --shadow:0 22px 60px #07030baf;
+}
+body {
+  background:radial-gradient(ellipse at 48% 0%,#4b245e 0%,#251134 38%,#100817 77%);
+  background-attachment:fixed;
+}
+body::before {
+  opacity:.11;
+  background-image:repeating-linear-gradient(45deg,transparent 0 35px,#dfc28e55 35px 36px,transparent 36px 71px),repeating-linear-gradient(-45deg,transparent 0 35px,#dfc28e55 35px 36px,transparent 36px 71px);
+  background-size:auto;
+  mask-image:linear-gradient(#000,transparent 85%);
+}
+.shell{max-width:1280px;padding:22px 26px 24px}
+.topbar{margin-bottom:20px;gap:16px}
+.brand{min-width:0;position:relative}
+.game-logo{display:block;width:300px;max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 5px 11px #0b031b80)}
+.brand-mark{border-color:#b89761}
+.brand-word{color:#ffe4a4;text-shadow:0 2px 0 #705226}
+.brand-sub{color:#ddc4e0}
+.top-actions{flex-shrink:0}
+.demo-tag{font-size:10px;background:#190d23;border:1px solid #705778;color:#e6d6ed;border-radius:4px}
+.soft-button{background:#291739;border:1px solid #74547b;border-radius:6px;color:#f3e5f4;padding:10px 15px}
+.soft-button:hover:not(:disabled){background:#482756;border-color:#d7b674}
+.machine{
+  border:1px solid #a18452;
+  border-radius:17px;
+  padding:21px;
+  background:linear-gradient(140deg,#2e173c,#180d24 43%,#231132);
+  box-shadow:inset 0 0 0 4px #160b20,inset 0 0 0 5px #604663,var(--shadow);
+}
+.machine::before,.machine::after{width:6px;height:6px;top:12px;box-shadow:none;background:#c6a56a}
+.eyebrow{font-size:10px;color:#dbc08c;letter-spacing:2.8px;margin:0 0 12px}
+.jackpots{align-items:stretch;gap:12px;margin-bottom:20px;grid-template-columns:1fr 1.25fr 1fr}
+.jackpot,.jackpot.grand{
+  background:linear-gradient(160deg,#321943,#190d25 70%);
+  border:1px solid #765c6d;
+  border-radius:9px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:14px 8px;box-shadow:inset 0 1px 0 #eed8ac20;
+}
+.jackpot.grand{border-color:#d4b46f;background:radial-gradient(ellipse at top,#572d6b,#26113a 58%,#1d102a);box-shadow:inset 0 0 0 3px #25152f,0 0 18px #cb9f4c19}
+.jackpot.major,.jackpot.mini{border-color:#84667c}
+.jackpot.major .name,.jackpot.mini .name,.jackpot.grand .name,.jackpot .name{color:#e4c88f;letter-spacing:2.2px;font-size:11px}
+.jackpot-value,.grand .jackpot-value{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.7px;text-shadow:0 2px 0 #6d4b25;color:#ffe5a7}
+.jackpot-value{font-size:clamp(22px,3.6vw,39px)}
+.grand .jackpot-value{font-size:clamp(25px,4vw,47px)}
+.jackpot small{color:#cbb9d1;font-size:9px}
+.game-grid{gap:19px;grid-template-columns:minmax(0,1fr) 270px}
+.reel-frame{
+  padding:7px;border:1px solid #f2d395;border-radius:12px;
+  background:linear-gradient(135deg,#6f4827 0%,#e6c986 16%,#a77942 31%,#f5dfab 48%,#b78c4d 66%,#70502c 86%,#eac985 100%);
+  box-shadow:0 4px 18px #090410a0,inset 0 0 0 2px #79552e;
+}
+.reel-inner{background:#251633;border:1px solid #3d2748;gap:5px;padding:5px;border-radius:7px}
+.reel{background:#392546;gap:4px;padding:2px;border-radius:4px}
+.cell{
+  background:radial-gradient(ellipse at 50% 32%,#fffdf7 0%,#f3eddf 58%,#d6c6af 100%);
+  border:1px solid #d1bea0;border-radius:3px;box-shadow:inset 0 1px 5px #9c825b30;
+}
+.cell::after{border-radius:3px}
+.cell.is-win{box-shadow:inset 0 0 0 3px #efc36c,inset 0 0 20px #e1a44670}
+.cell.is-scatter{box-shadow:inset 0 0 0 3px #b879e2,inset 0 0 16px #b879e260}
+.reel-image{display:block;max-width:92%;max-height:92%;width:92%;height:92%;object-fit:contain;pointer-events:none;margin:auto;min-height:0;backface-visibility:hidden}
+.reel.spinning .reel-image{animation:elegance-motion .12s linear infinite;filter:blur(.65px)}
+.reel.stopping .reel-image,.reel.stop .reel-image{animation:elegance-stop .28s ease-out}
+@keyframes elegance-motion{from{transform:translateY(-16%)}to{transform:translateY(16%)}}
+@keyframes elegance-stop{0%{transform:translateY(-8%)}65%{transform:translateY(3%)}100%{transform:translateY(0)}}
+.game-message{min-height:70px}
+.message-title{color:#f5ddaa;letter-spacing:1px}
+.message-detail{color:#cbbdd4}
+.control-panel{background:#21102e;border:1px solid #74556f;border-radius:9px;gap:8px;padding:9px}
+.meter{background:#160c20;border:1px solid #5e4566;border-radius:5px}
+.meter-label{color:#d0bdd7}
+.meter-value{color:#ffe6b4;font-family:Georgia,'Times New Roman',serif;font-weight:700}
+#lastWin{color:#a2e8be}
+.bet-adjust{border-radius:5px;border-color:#80627d;background:#3c2449;color:#f7dfad}
+.spin{
+  color:#331b17;min-width:116px;border:1px solid #fce1a0;border-radius:7px;
+  background:linear-gradient(#fff1bc,#e2bf79 47%,#b17b3e 100%);
+  box-shadow:inset 0 0 0 2px #f5d599,inset 0 -3px #8e5b32,0 4px 0 #56331e;
+  text-shadow:none;letter-spacing:1px;
+}
+.spin:hover:not(:disabled){filter:brightness(1.08)}
+.mini-button,.control-foot span{color:#d0bfd7}
+.side-panel{background:linear-gradient(155deg,#2b1739,#1d102a);border:1px solid #674e70;border-radius:9px;padding:15px}
+.side-title{color:#edd19d;letter-spacing:1px;border-bottom:1px solid #b4946640;padding-bottom:10px}
+.small-icon{background:#3c2650;border:1px solid #95705f;color:#f1d392;border-radius:6px}
+.feature strong{color:#f8edf4}
+.feature p,.side-title span,.stat span{color:#cbbbd4}
+.stat{background:#190e24;border-color:#65496d;border-radius:5px}
+.stat b{font-family:Georgia,serif;color:#f5dba6}
+.site-footer{color:#c0abc9}
+dialog{background:#261535;border-color:#b99a67;border-radius:12px}
+.dialog-head{background:#331c42}
+@media(max-width:930px){
+  .shell{padding:18px 14px}
+  .machine{padding:15px}
+  .game-grid{grid-template-columns:minmax(0,1fr) 225px;gap:12px}
+  .control-panel{gap:5px;padding:7px}
+  .spin{min-width:96px;padding:5px 12px}
+  .side-panel{padding:12px}
+}
+@media(max-width:880px){.game-grid{grid-template-columns:1fr}.game-logo{width:260px}.jackpot-value{font-size:clamp(22px,4.8vw,39px)}.grand .jackpot-value{font-size:clamp(25px,5.7vw,47px)}}
+@media(max-width:520px){
+  .shell{padding:10px 8px}
+  .topbar{align-items:center;gap:8px;margin-bottom:12px}
+  .game-logo{width:210px}
+  .demo-tag{display:none}
+  .soft-button{padding:8px;min-height:36px;font-size:11px}
+  .machine{padding:13px 8px;border-radius:12px}
+  .eyebrow{font-size:9px;letter-spacing:1.8px;margin-bottom:8px}
+  .jackpots{gap:5px;margin-bottom:12px}
+  .jackpot,.jackpot.grand{padding:9px 3px}
+  .jackpot .name,.jackpot.grand .name{font-size:9px;letter-spacing:.9px}
+  .jackpot small{font-size:7px;letter-spacing:0}
+  .reel-frame{padding:4px;border-radius:8px}
+  .reel-inner{padding:3px;gap:3px}
+  .reel{gap:3px;padding:1px}
+  .control-panel{grid-template-columns:1fr 1.2fr 1fr}
+  .spin{grid-column:1/-1;height:56px;min-width:0;margin-top:3px}
+  .side-panel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.reel.spinning .reel-image,.reel.stopping .reel-image,.reel.stop .reel-image{animation:none;filter:none}}
+
+/* Royal Elegance hostess — decorative and never covers playable controls. */
+@media (min-width: 1160px) {
+  .shell { max-width: 1480px; }
+  .game-grid {
+    grid-template-columns: clamp(165px, 17vw, 240px) minmax(0, 1fr) 250px;
+    gap: 16px;
+  }
+  .game-grid::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    align-self: start;
+    background: url("Images/Hostess.png") no-repeat center top / contain;
+    pointer-events: none;
+  }
+  .game-area { grid-column: 2; grid-row: 1; }
+  .sidebar { grid-column: 3; grid-row: 1; }
+}
+/* On tablets, keep the hostess beside the reel; move the stats below. */
+@media (min-width: 700px) and (max-width: 1159px) {
+  .shell { max-width: 1280px; }
+  .game-grid {
+    grid-template-columns: clamp(120px, 19vw, 200px) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .game-grid::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    align-self: start;
+    background: url("Images/Hostess.png") no-repeat center top / contain;
+    pointer-events: none;
+  }
+  .game-area { grid-column: 2; grid-row: 1; }
+  .sidebar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .history { grid-column: 1 / -1; }
+}
+/* Small phones: preserve full reel width rather than crowding controls. */
+@media (max-width: 699px) {
+  .game-grid::before { content: none; }
+}
+@media (min-width: 700px) and (max-width: 850px) {
+  .control-panel { grid-template-columns: 1fr 1.2fr 1fr; }
+  .spin { grid-column: 1 / -1; height: 56px; }
+}
+
+/* HOSTESS MOTION — uses the existing transparent Hostess.png. */
+@keyframes hostess-enter {
+  from { opacity: 0; transform: translateX(-12px) translateY(3px); }
+  to { opacity: 1; transform: translateX(0) translateY(0); }
+}
+@keyframes hostess-idle {
+  0%, 100% { transform: translateY(0) rotate(-0.55deg); }
+  50% { transform: translateY(-4px) rotate(0.6deg); }
+}
+@keyframes hostess-spin {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-5px) rotate(1.4deg); }
+  70% { transform: translateY(-2px) rotate(-0.6deg); }
+}
+@keyframes hostess-celebrate {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-8px) rotate(1.2deg); }
+  50% { transform: translateY(0) rotate(-0.7deg); }
+  75% { transform: translateY(-4px) rotate(0.7deg); }
+}
+@media (min-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .game-grid::before {
+    transform-origin: 50% 92%;
+    animation: hostess-enter .65s ease-out both,
+               hostess-idle 4s .65s ease-in-out infinite;
+  }
+  /* Works with the original and customized reel animations. */
+  .game-grid:has(.reel.spinning)::before {
+    animation: hostess-spin .95s ease-in-out infinite;
+  }
+  .game-grid:not(:has(.reel.spinning)):has(.game-message:is(.win, .bonus))::before {
+    animation: hostess-celebrate .85s ease-in-out,
+               hostess-idle 4s .85s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-grid::before { animation: none !important; transform: none !important; }
+}
+
+/* Tall leaning hostess and reel-aligned jackpot row. */
+@media (min-width: 700px) {
+  .machine {
+    --hostess-column: clamp(130px, 19vw, 215px);
+    --hostess-height: clamp(285px, 40vw, 460px);
+    --sidebar-column: 0px;
+    --game-gap: 14px;
+    --sidebar-inset: 0px;
+  }
+  .game-grid {
+    grid-template-columns: var(--hostess-column) minmax(0, 1fr);
+    gap: var(--game-gap);
+  }
+  .jackpots, .eyebrow {
+    margin-inline-start: calc(var(--hostess-column) + var(--game-gap));
+    margin-inline-end: var(--sidebar-inset);
+  }
+  .game-grid::before {
+    width: calc(100% + var(--game-gap));
+    height: var(--hostess-height);
+    aspect-ratio: auto;
+    margin-top: calc(var(--hostess-height) * -0.24);
+    background-size: auto 100%;
+    /* The image has transparent padding beyond the right elbow.
+       Offset that padding so she visually rests against the left rail. */
+    background-position: right calc(var(--hostess-height) * -0.093) top;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .game-area { position: relative; min-width: 0; }
+  .jackpot small { overflow-wrap: anywhere; }
+}
+@media (min-width: 1160px) {
+  .machine {
+    --hostess-column: clamp(210px, 19vw, 290px);
+    --hostess-height: clamp(430px, 39vw, 570px);
+    --sidebar-column: 250px;
+    --game-gap: 16px;
+    --sidebar-inset: calc(var(--sidebar-column) + var(--game-gap));
+  }
+  .game-grid {
+    grid-template-columns: var(--hostess-column) minmax(0, 1fr) var(--sidebar-column);
+  }
+}
+/* Subtle movement anchored near the feet so the leaning pose stays elegant. */
+@keyframes hostess-idle {
+  0%, 100% { transform: translateY(0) rotate(-0.28deg); }
+  50% { transform: translateY(-2px) rotate(0.3deg); }
+}
+
+/* Royal Elegance — 40% larger hostess, elbow touching the top-left rail. */
+@media (min-width: 700px) {
+  .machine {
+    /* Original tablet range: 285px–460px at 40vw; scaled by 1.4. */
+    --hostess-height: clamp(399px, 56vw, 644px);
+    --hostess-column: clamp(145px, 21vw, 250px);
+    padding-top: max(15px, calc(var(--hostess-height) * 0.298 - 105px));
+  }
+  .game-grid::before {
+    width: calc(100% + var(--game-gap));
+    height: var(--hostess-height);
+    margin-top: calc(var(--hostess-height) * -0.298);
+    background-size: auto 100%;
+    background-position: right calc(var(--hostess-height) * -0.105) top;
+    transform-origin: 100% 29.8%;
+    /* Keep the transparent mascot from intercepting clicks. */
+    pointer-events: none;
+  }
+}
+@media (min-width: 1160px) {
+  .machine {
+    /* Original desktop range: 430px–570px at 39vw; scaled by 1.4. */
+    --hostess-height: clamp(602px, 54.6vw, 798px);
+    --hostess-column: clamp(225px, 21vw, 330px);
+    padding-top: max(21px, calc(var(--hostess-height) * 0.298 - 118px));
+  }
+}
+/* Pivot around the top rail rather than lifting the elbow away from it. */
+@keyframes hostess-idle {
+  0%, 100% { transform: rotate(-0.25deg); }
+  50% { transform: rotate(0.3deg); }
+}
+@keyframes hostess-spin {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(0.9deg); }
+  70% { transform: rotate(-0.4deg); }
+}
+@keyframes hostess-celebrate {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.1deg); }
+  50% { transform: rotate(-0.5deg); }
+  75% { transform: rotate(0.7deg); }
+}
+
+/* Stationary hostess */
+.game-grid::before,
+.reel-frame::before {
+    background-image: url("Images/Hostess.png") !important;
+    animation: none !important;
+    transform: none !important;
+}
+body {
+    background-image: url("Images/Background.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+body {
+    background: #180b24;
+}
+
+    body::before {
+        display: none;
+    }
+
+.machine {
+    background-image: url("Images/Background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}

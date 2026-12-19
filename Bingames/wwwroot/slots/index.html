@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#12091f">
+    <meta name="description" content="BING'SLOTS — an original free-to-play progressive jackpot slot game. Virtual credits only.">
+    <title>BING’SLOTS | Royal Nights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="royal-skin.css">
+    <style id="hostess-left-position">
+        /* Use the complete original PNG as a real foreground image.
+           It is never cropped to a reel frame and it never intercepts clicks. */
+        .hostess-foreground {
+            display: none;
+        }
+        .game-grid::before,
+        .reel-frame::before {
+            content: none !important;
+            display: none !important;
+        }
+        @media (min-width: 700px) {
+            .shell, .machine, .game-grid {
+                overflow: visible !important;
+            }
+            .game-grid {
+                --hostess-left-shift: calc(12px + clamp(120px, 19vw, 200px) * 0.155);
+            }
+            /* Reserve the left column for the enlarged hostess's head,
+               so none of the jackpot values are hidden behind her. */
+            .machine > .jackpots,
+            .machine > .eyebrow {
+                margin-inline-start: calc(clamp(120px, 19vw, 200px) + 14px);
+            }
+            .hostess-foreground {
+                display: block;
+                grid-column: 1;
+                grid-row: 1;
+                align-self: start;
+                position: relative;
+                z-index: 100;
+                isolation: isolate;
+                width: 100%;
+                height: auto;
+                max-width: none;
+                object-fit: contain;
+                object-position: left top;
+                /* Exactly 80% larger when space permits; transforms do not resize the grid. */
+                translate: calc(-1 * min(var(--hostess-left-shift), var(--hostess-safe-shift, 0px))) var(--hostess-lift, 0px);
+                scale: var(--hostess-scale, 1);
+                transform-origin: left top;
+                pointer-events: none !important;
+                user-select: none;
+                overflow: visible !important;
+            }
+            .game-area { grid-column: 2; grid-row: 1; }
+        }
+        @media (min-width: 931px) and (max-width: 1159px) {
+            .game-grid {
+                --hostess-left-shift: calc(18px + clamp(120px, 19vw, 200px) * 0.155);
+            }
+        }
+        @media (min-width: 1160px) {
+            .game-grid {
+                --hostess-left-shift: calc(18px + clamp(165px, 17vw, 240px) * 0.155);
+            }
+            .machine > .jackpots,
+            .machine > .eyebrow {
+                margin-inline-start: calc(clamp(165px, 17vw, 240px) + 16px);
+            }
+        }
+    </style>
+
+    <style id="jackpot-reel-alignment">
+        /* Match the outer edges of the reel frame, not the overall cabinet. */
+        .machine[data-reel-aligned] > .jackpots,
+        .machine[data-reel-aligned] > .eyebrow {
+            box-sizing: border-box;
+            width: var(--jackpot-reel-width) !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin-inline-start: var(--jackpot-reel-left) !important;
+            margin-inline-end: 0 !important;
+            align-self: flex-start;
+        }
+    </style>
+
+    <style id="jackpot-top-position">
+        /* Start the progressive jackpot panel at the top of the cabinet,
+           immediately below the existing logo/header. */
+        main.machine {
+            padding-top: 8px !important;
+            padding-block-start: 8px !important;
+        }
+        main.machine > .eyebrow {
+            margin-top: 0 !important;
+            margin-block-start: 0 !important;
+        }
+    </style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+    <div class="brand">
+        <img src="Images/Logo.png"
+             class="game-logo"
+             alt="BINGSLOTS Royal Nights">
+    </div>
+  <div class="top-actions"><span class="demo-tag">VIRTUAL CREDITS</span><button class="soft-button" id="sound" aria-pressed="false" title="Toggle sound (M)">Sound off</button><button class="soft-button" id="help">Paytable</button></div>
+</header>
+<main class="machine">
+  <p class="eyebrow">PROGRESSIVE JACKPOTS</p>
+  <div class="jackpots">
+    <div class="jackpot major"><div class="name">Major</div><strong class="jackpot-value" id="jackpot-major">12,500</strong><small>5 SEVENS • CENTER</small></div>
+    <div class="jackpot grand"><div class="name">Grand</div><strong class="jackpot-value" id="jackpot-grand">50,000</strong><small>5 CROWNS • CENTER</small></div>
+    <div class="jackpot mini"><div class="name">Mini</div><strong class="jackpot-value" id="jackpot-mini">2,500</strong><small>5 DIAMONDS • CENTER</small></div>
+  </div>
+  <div class="game-grid">
+    <img class="hostess-foreground" src="Images/Hostess.png" alt="" aria-hidden="true" draggable="false">
+    <section class="game-area" aria-label="Slot machine">
+      <div class="reel-frame"><div class="reel-inner" id="reels" role="group" aria-label="Five reels, three rows"></div></div>
+      <div class="game-message" id="message" aria-live="polite"><div class="message-title" id="message-title">LET'S PLAY</div><div class="message-detail" id="message-detail">10 paylines · 3 bonus symbols unlock free spins</div></div>
+      <div class="control-panel">
+        <div class="meter"><span class="meter-label">Credits</span><strong class="meter-value" id="credits">2,000</strong></div>
+        <div class="meter"><span class="meter-label" id="bet-label">Total bet</span><div class="bet-control"><button class="bet-adjust" id="minus" aria-label="Decrease bet">−</button><strong class="meter-value" id="bet">20</strong><button class="bet-adjust" id="plus" aria-label="Increase bet">+</button></div></div>
+        <div class="meter"><span class="meter-label">Last win</span><strong class="meter-value" id="lastWin">0</strong></div>
+        <button class="spin" id="spin"><span id="spin-label">SPIN</span><small id="spin-sub">PRESS SPACE</small></button>
+      </div>
+      <div class="control-foot"><span id="per-line">10 paylines · 2 credits / line</span><div><button class="mini-button" id="turbo" aria-pressed="false">Turbo off</button><button class="mini-button" id="reset">Reset demo</button></div></div>
+    </section>
+    <aside class="sidebar" aria-label="Game features and session information">
+      <div class="side-panel">
+        <h2 class="side-title">Game features</h2>
+        <div class="feature"><div class="small-icon">W</div><div><strong>Wild symbol</strong><p>Substitutes for regular symbols on winning lines.</p></div></div>
+        <div class="feature"><div class="small-icon">✦</div><div><strong>Bonus spins</strong><p>3 or more BONUS symbols award free spins.</p></div></div>
+        <div class="feature"><div class="small-icon">♛</div><div><strong>Jackpots</strong><p>Match five exact jackpot symbols on the center row.</p></div></div>
+      </div>
+      <div class="side-panel">
+        <h2 class="side-title">Session <span>Demo only</span></h2>
+        <div class="stats"><div class="stat"><span>Spins</span><b id="stat-spins">0</b></div><div class="stat"><span>Win spins</span><b id="stat-wins">0</b></div><div class="stat"><span>Best win</span><b id="stat-best">0</b></div><div class="stat"><span>Free spins</span><b id="stat-free">0</b></div></div>
+      </div>
+      <div class="side-panel history"><h2 class="side-title">Recent spins <span>Latest first</span></h2><div class="history-list" id="history"><p class="empty-history">Your spin results will appear here.</p></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><span><strong>FREE-TO-PLAY DEMO</strong> &nbsp;•&nbsp; No real money or prizes.</span><span>Space = spin · ↑ / ↓ = bet · M = sound</span></footer>
+</div>
+<dialog id="rules"><div class="dialog-head"><h2>Paytable &amp; rules</h2><button class="soft-button" id="close-rules">Close</button></div><div class="dialog-content">
+<p>Wins are paid using virtual credits only. This game is a simulation, not a real-money casino.</p>
+<h3>Line payouts</h3><p>Matching symbols pay left to right from reel 1 on each of the 10 paylines. Multiply the payout by the bet per line. Each line pays only its highest matching combination.</p>
+<table class="paytable"><thead><tr><th>Symbol</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="paytable-body"></tbody></table>
+<h3>Paylines</h3><div class="line-grid" id="line-grid"></div>
+<h3>Wilds &amp; bonus spins</h3><p>WILD substitutes for every regular symbol but not BONUS. Three, four, or five or more BONUS symbols anywhere award 8, 12, or 20 free spins respectively, plus a credit payout of 2×, 5×, or 12× the total bet. Free spins keep the triggering bet and can retrigger.</p>
+<h3>Progressive jackpots</h3><p>Five exact crowns, sevens, or diamonds across the center row win the Grand, Major, or Mini jackpot respectively, in addition to regular line payouts. Jackpots increase on paid spins, reset after a jackpot win, and are simulated locally for this device only. Wilds do not count toward jackpots.</p>
+<p>Credit balance and session progress are saved on this browser where storage is available. Reset Demo starts a fresh session. There is no cash value or guaranteed return.</p></div></dialog>
+<dialog id="reset-dialog"><div class="dialog-head"><h2>Reset demo?</h2><button class="soft-button" id="cancel-reset-top">Close</button></div><div class="dialog-content"><p>Start again with 2,000 virtual credits? Your local credits, free spins, progressive meters, and session statistics will be reset.</p><div class="dialog-actions"><button class="soft-button" id="cancel-reset">Cancel</button><button class="soft-button" id="confirm-reset">Reset game</button></div></div></dialog>
+<script>
+(() => {
+    const hostess = document.querySelector('.hostess-foreground');
+    const grid = hostess?.parentElement;
+    if (!hostess || !grid) return;
+    const machine = grid.closest('.machine');
+    const reelFrame = grid.querySelector('.reel-frame');
+    const desiredScale = 2; // Increase the original image size by 100%.
+
+    function keepHostessOnScreen() {
+        if (!machine || !reelFrame) return;
+        const baseWidth = hostess.offsetWidth;
+        const baseHeight = hostess.offsetHeight;
+        if (!baseWidth || !baseHeight) return;
+
+        const gridBox = grid.getBoundingClientRect();
+        const cabinet = machine.getBoundingClientRect();
+        const reel = reelFrame.getBoundingClientRect();
+        const room = Math.max(0, gridBox.left - 2);
+        grid.style.setProperty('--hostess-safe-shift', room + 'px');
+
+        // Keep the doubled artwork within the cabinet height. On narrower
+        // tablets, limit its width so that it does not cover too many reels.
+        const verticalLimit = Math.max(1, cabinet.height - 16) / baseHeight;
+        const widthLimit = window.innerWidth < 1160
+            ? (window.innerWidth * 0.36) / baseWidth
+            : Math.max(1, window.innerWidth - 4) / baseWidth;
+        const scale = Math.min(desiredScale, verticalLimit, widthLimit);
+        const height = baseHeight * scale;
+        const topLimit = cabinet.top + 8;
+        const bottomLimit = cabinet.bottom - 8 - height;
+
+        // Keep her feet near the bottom of the reels when possible. If the
+        // doubled image would run into the header, lower it into the cabinet.
+        const top = Math.max(topLimit, Math.min(reel.bottom - height, bottomLimit));
+        grid.style.setProperty('--hostess-scale', String(scale));
+        grid.style.setProperty('--hostess-lift', (top - gridBox.top) + 'px');
+    }
+    keepHostessOnScreen();
+    window.addEventListener('resize', keepHostessOnScreen, { passive: true });
+    window.addEventListener('load', keepHostessOnScreen, { once: true });
+    hostess.addEventListener('load', keepHostessOnScreen);
+    requestAnimationFrame(keepHostessOnScreen);
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(keepHostessOnScreen);
+        observer.observe(grid);
+        if (machine) observer.observe(machine);
+        observer.observe(hostess);
+    }
+})();
+</script>
+
+<script id="jackpot-reel-alignment-script">
+(() => {
+    const machine = document.querySelector('.machine');
+    const frame = machine?.querySelector('.reel-frame');
+    const grid = machine?.querySelector('.game-grid');
+    if (!machine || !frame || !grid) return;
+
+    function alignJackpotsToReels() {
+        const frameBox = frame.getBoundingClientRect();
+        if (frameBox.width <= 0) return;
+        const machineBox = machine.getBoundingClientRect();
+        const style = getComputedStyle(machine);
+        const contentLeft = machineBox.left + parseFloat(style.borderLeftWidth)
+            + parseFloat(style.paddingLeft);
+        const left = frameBox.left - contentLeft;
+        machine.style.setProperty('--jackpot-reel-left', left + 'px');
+        machine.style.setProperty('--jackpot-reel-width', frameBox.width + 'px');
+        machine.setAttribute('data-reel-aligned', '');
+    }
+
+    // Recheck after responsive changes, image loads and reel layout updates.
+    let pending = false;
+    function scheduleAlignment() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            alignJackpotsToReels();
+        });
+    }
+    alignJackpotsToReels();
+    window.addEventListener('resize', scheduleAlignment, { passive: true });
+    window.addEventListener('load', scheduleAlignment, { once: true });
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(scheduleAlignment);
+        observer.observe(machine);
+        observer.observe(grid);
+        observer.observe(frame);
+    }
+})();
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

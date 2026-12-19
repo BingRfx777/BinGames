@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#12091f">
+    <meta name="description" content="BING'SLOTS — an original free-to-play progressive jackpot slot game. Virtual credits only.">
+    <title>BING’SLOTS | Royal Nights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="royal-skin.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+    <div class="brand">
+        <img src="Images/Logo.png"
+             class="game-logo"
+             alt="BINGSLOTS Royal Nights">
+    </div>
+  <div class="top-actions"><span class="demo-tag">VIRTUAL CREDITS</span><button class="soft-button" id="sound" aria-pressed="false" title="Toggle sound (M)">Sound off</button><button class="soft-button" id="help">Paytable</button></div>
+</header>
+<main class="machine">
+  <p class="eyebrow">PROGRESSIVE JACKPOTS</p>
+  <div class="jackpots">
+    <div class="jackpot major"><div class="name">Major</div><strong class="jackpot-value" id="jackpot-major">12,500</strong><small>5 SEVENS • CENTER</small></div>
+    <div class="jackpot grand"><div class="name">Grand</div><strong class="jackpot-value" id="jackpot-grand">50,000</strong><small>5 CROWNS • CENTER</small></div>
+    <div class="jackpot mini"><div class="name">Mini</div><strong class="jackpot-value" id="jackpot-mini">2,500</strong><small>5 DIAMONDS • CENTER</small></div>
+  </div>
+  <div class="game-grid">
+    <section class="game-area" aria-label="Slot machine">
+      <div class="reel-frame"><div class="reel-inner" id="reels" role="group" aria-label="Five reels, three rows"></div></div>
+      <div class="game-message" id="message" aria-live="polite"><div class="message-title" id="message-title">LET'S PLAY</div><div class="message-detail" id="message-detail">10 paylines · 3 bonus symbols unlock free spins</div></div>
+      <div class="control-panel">
+        <div class="meter"><span class="meter-label">Credits</span><strong class="meter-value" id="credits">2,000</strong></div>
+        <div class="meter"><span class="meter-label" id="bet-label">Total bet</span><div class="bet-control"><button class="bet-adjust" id="minus" aria-label="Decrease bet">−</button><strong class="meter-value" id="bet">20</strong><button class="bet-adjust" id="plus" aria-label="Increase bet">+</button></div></div>
+        <div class="meter"><span class="meter-label">Last win</span><strong class="meter-value" id="lastWin">0</strong></div>
+        <button class="spin" id="spin"><span id="spin-label">SPIN</span><small id="spin-sub">PRESS SPACE</small></button>
+      </div>
+      <div class="control-foot"><span id="per-line">10 paylines · 2 credits / line</span><div><button class="mini-button" id="turbo" aria-pressed="false">Turbo off</button><button class="mini-button" id="reset">Reset demo</button></div></div>
+    </section>
+    <aside class="sidebar" aria-label="Game features and session information">
+      <div class="side-panel">
+        <h2 class="side-title">Game features</h2>
+        <div class="feature"><div class="small-icon">W</div><div><strong>Wild symbol</strong><p>Substitutes for regular symbols on winning lines.</p></div></div>
+        <div class="feature"><div class="small-icon">✦</div><div><strong>Bonus spins</strong><p>3 or more BONUS symbols award free spins.</p></div></div>
+        <div class="feature"><div class="small-icon">♛</div><div><strong>Jackpots</strong><p>Match five exact jackpot symbols on the center row.</p></div></div>
+      </div>
+      <div class="side-panel">
+        <h2 class="side-title">Session <span>Demo only</span></h2>
+        <div class="stats"><div class="stat"><span>Spins</span><b id="stat-spins">0</b></div><div class="stat"><span>Win spins</span><b id="stat-wins">0</b></div><div class="stat"><span>Best win</span><b id="stat-best">0</b></div><div class="stat"><span>Free spins</span><b id="stat-free">0</b></div></div>
+      </div>
+      <div class="side-panel history"><h2 class="side-title">Recent spins <span>Latest first</span></h2><div class="history-list" id="history"><p class="empty-history">Your spin results will appear here.</p></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><span><strong>FREE-TO-PLAY DEMO</strong> &nbsp;•&nbsp; No real money or prizes.</span><span>Space = spin · ↑ / ↓ = bet · M = sound</span></footer>
+</div>
+<dialog id="rules"><div class="dialog-head"><h2>Paytable &amp; rules</h2><button class="soft-button" id="close-rules">Close</button></div><div class="dialog-content">
+<p>Wins are paid using virtual credits only. This game is a simulation, not a real-money casino.</p>
+<h3>Line payouts</h3><p>Matching symbols pay left to right from reel 1 on each of the 10 paylines. Multiply the payout by the bet per line. Each line pays only its highest matching combination.</p>
+<table class="paytable"><thead><tr><th>Symbol</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="paytable-body"></tbody></table>
+<h3>Paylines</h3><div class="line-grid" id="line-grid"></div>
+<h3>Wilds &amp; bonus spins</h3><p>WILD substitutes for every regular symbol but not BONUS. Three, four, or five or more BONUS symbols anywhere award 8, 12, or 20 free spins respectively, plus a credit payout of 2×, 5×, or 12× the total bet. Free spins keep the triggering bet and can retrigger.</p>
+<h3>Progressive jackpots</h3><p>Five exact crowns, sevens, or diamonds across the center row win the Grand, Major, or Mini jackpot respectively, in addition to regular line payouts. Jackpots increase on paid spins, reset after a jackpot win, and are simulated locally for this device only. Wilds do not count toward jackpots.</p>
+<p>Credit balance and session progress are saved on this browser where storage is available. Reset Demo starts a fresh session. There is no cash value or guaranteed return.</p></div></dialog>
+<dialog id="reset-dialog"><div class="dialog-head"><h2>Reset demo?</h2><button class="soft-button" id="cancel-reset-top">Close</button></div><div class="dialog-content"><p>Start again with 2,000 virtual credits? Your local credits, free spins, progressive meters, and session statistics will be reset.</p><div class="dialog-actions"><button class="soft-button" id="cancel-reset">Cancel</button><button class="soft-button" id="confirm-reset">Reset game</button></div></div></dialog>
+<script src="app.js" defer></script>
+</body>
+</html>
