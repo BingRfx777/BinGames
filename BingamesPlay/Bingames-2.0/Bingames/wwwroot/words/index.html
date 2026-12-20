@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1234">
+<title>BingWords</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../assets/game-return.css">
+</head>
+<body>
+<a class="bingames-return" href="../index.html" aria-label="Return to Bingames lobby"><span aria-hidden="true">‹</span> Bingames lobby</a>
+<header class="topbar">
+  <div class="brand"><div class="brandmark" aria-hidden="true">BW</div><div><h1>BingWords</h1></div></div>
+  <div class="header-actions"><button id="multiplayer" class="primary online-entry" type="button">Multiplayer</button><button id="dictionary" class="outline" type="button">Dictionary</button><button class="ghost" id="how" type="button">How to play</button><button id="newGame" class="outline" type="button">New game</button></div>
+</header>
+<main class="game">
+<aside class="leftpanel">
+  <div class="panel heading-panel"><span class="eyebrow">MATCH</span><h2>Let's play.</h2><p id="modeLabel">Player vs. computer</p></div>
+  <div id="players" class="scores"></div>
+  <div class="panel bag-panel"><div><span class="eyebrow">TILE BAG</span><div class="bag-number" id="bagCount">0</div></div><span class="bag-icon" aria-hidden="true">▦</span></div>
+  <div class="panel activity"><div class="section-heading"><h3>Play history</h3><span id="turnCount">0 turns</span></div><div id="history" aria-live="polite"><p class="muted">The board is ready.</p></div></div>
+</aside>
+<section class="play-area">
+  <div class="board-top"><div class="turn-label"><span class="turn-dot"></span><span id="turnLabel">Your turn</span></div><div id="potential" class="potential">+0 pts</div></div>
+  <div id="roomBanner" class="room-banner" hidden><div class="room-details"><span class="eyebrow">MULTIPLAYER TABLE</span><div class="room-title" id="roomTitle"></div><span id="connectionLabel" class="connection-label" role="status"></span></div><div class="room-buttons"><button id="leaveRoom" class="ghost" type="button">Leave</button></div></div>
+  <div class="dictionary-line"><span id="dictionaryLabel">Built-in English</span><span id="dictionaryCount"></span></div>
+  <div class="board-identity"><span id="boardName">Classic board</span><span id="boardRule"></span></div>
+  <div class="board-frame" id="boardFrame" data-board="classic"><div class="regal-axis regal-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div><div class="regal-axis regal-left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span></div><div id="board" class="board" role="grid" aria-label="15 by 15 word game board"></div><div class="regal-axis regal-right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span></div><div class="regal-axis regal-bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></div>
+  <div class="legend" id="boardLegend" data-board="classic" aria-label="Board bonuses"><span><i class="bonus dl"></i><span id="legendDL">2xL · Double letter</span></span><span><i class="bonus tl"></i><span id="legendTL">3xL · Triple letter</span></span><span><i class="bonus dw"></i><span id="legendDW">2xW · Double word</span></span><span><i class="bonus tw"></i><span id="legendTW">3xW · Triple word</span></span></div>
+  <div class="rack-panel"><div class="rack-header"><div><span class="eyebrow">YOUR LETTERS</span><span id="rackOwner">(You)</span></div><button id="shuffle" class="small ghost" type="button">↻ Shuffle</button></div><div id="rack" class="rack" aria-label="Your letter rack"></div>
+    <p id="status" class="status" role="status">Place your first word across the center star.</p>
+    <div class="actions"><button id="recall" class="secondary" type="button">Recall</button><button id="swap" class="secondary" type="button">Swap tiles</button><button id="pass" class="secondary" type="button">Pass</button><button id="play" class="primary" type="button">Play word <span>✦</span></button></div>
+  </div>
+</section>
+<aside class="rightpanel"><div class="panel tips"><div class="crown">♛</div><h3>Make every letter count.</h3><p>Build connected words and use bonus squares to earn your highest score.</p><div class="tiprule"></div><div class="statline"><span>Best score</span><strong id="bestScore">0</strong></div><div class="statline"><span>Words played</span><strong id="wordsCount">0</strong></div></div><div class="panel quick"><h3>Quick guide</h3><ol><li>Choose a letter from your rack.</li><li>Tap an open square to place it.</li><li>Build one connected word, then play.</li></ol><p class="muted">Drag and drop works too.</p></div></aside>
+</main>
+<dialog id="modal"><div class="dialog-inner"><button id="closeModal" class="close" aria-label="Close">×</button><h2 id="modalTitle">New game</h2><div id="modalBody"></div></div></dialog>
+<script src="words.js"></script><script src="dictionary.js"></script><script src="engine.js"></script><script src="multiplayer.js"></script><script src="app.js"></script>
+</body>
+</html>
