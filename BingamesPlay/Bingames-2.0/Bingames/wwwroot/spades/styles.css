@@ -445,3 +445,192 @@ body:has(.shell > .layout:not([hidden])) {
   .shell:has(> .layout:not([hidden])) .hand-card .corner small {font-size:13px}
   .shell:has(> .layout:not([hidden])) .hand-card .pip {font-size:27px}
 }
+
+/* OCTAGON ROYAL TABLE — full-width hand, side scores, larger trick cards.
+   CSS only: the existing game, card IDs, seats and animations are unchanged. */
+.shell:has(> .layout:not([hidden])) {
+  width:100%; min-width:0; max-width:1920px;
+  --card-h:clamp(90px,18dvh,174px);
+  --table-outline:polygon(14% 0%,86% 0%,100% 25%,100% 75%,86% 100%,14% 100%,0% 75%,0% 25%);
+}
+.shell:has(> .layout:not([hidden])) .table-area {
+  border:0; border-radius:0; background:transparent; box-shadow:none;
+  isolation:isolate; overflow:hidden;
+}
+.shell:has(> .layout:not([hidden])) .table-area::before {
+  content:""; position:absolute; inset:3px 2%;
+  clip-path:var(--table-outline);
+  background:linear-gradient(140deg,#e7c88b 0%,#79522f 17%,#f8dda1 42%,#76502d 62%,#dfb973 79%,#9e703e);
+  z-index:-2;
+}
+.shell:has(> .layout:not([hidden])) .table-felt {
+  inset:clamp(7px,1.2cqh,12px) calc(2% + 12px);
+  border:0; border-radius:0; clip-path:var(--table-outline);
+  background:linear-gradient(135deg,#301d38,#8e6a38 48%,#34203e);box-shadow:none;
+  z-index:-1;
+}
+.shell:has(> .layout:not([hidden])) .table-felt::before {
+  content:""; position:absolute; inset:5px 7px; clip-path:var(--table-outline);
+  background:radial-gradient(ellipse at 50% 43%,#765491 0%,#573b70 43%,#302040 100%);
+}
+.shell:has(> .layout:not([hidden])) .table-felt::after {
+  color:#eed39c13; font-size:clamp(85px,25cqh,220px);
+}
+.shell:has(> .layout:not([hidden])) .seat-n {top:7px}
+.shell:has(> .layout:not([hidden])) .seat-s {bottom:7px}
+.shell:has(> .layout:not([hidden])) .seat-w {left:0;top:50%}
+.shell:has(> .layout:not([hidden])) .seat-e {right:0;top:50%}
+.shell:has(> .layout:not([hidden])) .seat-name {max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.shell:has(> .layout:not([hidden])) .trick-card {
+  --trick-h:clamp(50px,min(25cqh,20cqw),158px);
+  width:calc(var(--trick-h)*.72);height:var(--trick-h);
+}
+.shell:has(> .layout:not([hidden])) .trick-card.pos0 {
+  top:65%;left:50%;transform:translate(-50%,-50%) rotate(-3deg)
+}
+.shell:has(> .layout:not([hidden])) .trick-card.pos2 {
+  top:35%;left:50%;transform:translate(-50%,-50%) rotate(3deg)
+}
+.shell:has(> .layout:not([hidden])) .trick-card.pos1 {
+  top:50%;left:34%;transform:translate(-50%,-50%) rotate(-7deg)
+}
+.shell:has(> .layout:not([hidden])) .trick-card.pos3 {
+  top:50%;left:66%;transform:translate(-50%,-50%) rotate(7deg)
+}
+.shell:has(> .layout:not([hidden])) .trick-card .corner {
+  font-size:clamp(15px,4.5cqh,27px);
+}
+.shell:has(> .layout:not([hidden])) .trick-card .corner small {
+  font-size:clamp(12px,3.6cqh,21px);margin-top:2px;
+}
+.shell:has(> .layout:not([hidden])) .trick-card .pip {
+  font-size:clamp(25px,9cqh,59px);
+}
+.shell:has(> .layout:not([hidden])) .hand {
+  container-type:inline-size;min-width:0;max-width:100%;padding:6px 0 4px;
+}
+.shell:has(> .layout:not([hidden])) .hand-card {
+  --hand-w:min(calc(var(--card-h)*.72),calc((100cqw + 336px)/13));
+  flex:0 0 var(--hand-w);width:var(--hand-w);height:calc(var(--hand-w)/.72);
+  margin-left:clamp(-28px,calc((100cqw - 13 * var(--hand-w))/12),-3px);
+}
+.shell:has(> .layout:not([hidden])) .hand-card:first-child {margin-left:0}
+.shell:has(> .layout:not([hidden])) .hand-card .corner {font-size:clamp(15px,2.9dvh,30px)}
+.shell:has(> .layout:not([hidden])) .hand-card .corner small {font-size:clamp(12px,2.35dvh,24px)}
+.shell:has(> .layout:not([hidden])) .hand-card .pip {font-size:clamp(25px,5.8dvh,54px)}
+.shell:has(> .layout:not([hidden])) .action-strip {justify-content:center}
+
+/* The playing surface occupies the full middle row. All thirteen cards span
+   the bottom, while your score and opponents' score sit on opposite sides. */
+@media (min-width:900px) and (min-height:540px) {
+  .shell:has(> .layout:not([hidden])) > .layout {
+    display:grid;
+    grid-template-columns:clamp(145px,14vw,220px) minmax(0,1fr) clamp(145px,14vw,220px);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    gap:7px 10px;
+  }
+  .shell:has(> .layout:not([hidden])) .game,
+  .shell:has(> .layout:not([hidden])) .sidebar,
+  .shell:has(> .layout:not([hidden])) .sidebar > .panel:first-child,
+  .shell:has(> .layout:not([hidden])) .sidebar #scores {
+    display:contents;
+  }
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar #scores {display:contents}
+  .shell:has(> .layout:not([hidden])) .game-head {
+    grid-column:1/-1;grid-row:1;margin:0;
+  }
+  .shell:has(> .layout:not([hidden])) .table-area {
+    grid-column:2;grid-row:2/5;min-width:0;min-height:0;
+  }
+  .shell:has(> .layout:not([hidden])) .hand-panel {
+    grid-column:1/-1;grid-row:5;min-width:0;
+  }
+  .shell:has(> .layout:not([hidden])) .sidebar > .panel:first-child > :is(.panel-title,.match-line) {
+    display:none; /* target is already displayed in game header */
+  }
+  .shell:has(> .layout:not([hidden])) .sidebar .score-team {
+    grid-row:2;min-width:0;align-self:stretch;min-height:0;
+    border-radius:12px;padding:12px 10px;margin:0;
+  }
+  .shell:has(> .layout:not([hidden])) .sidebar .score-team.ours {grid-column:1}
+  .shell:has(> .layout:not([hidden])) .sidebar .score-team:not(.ours) {grid-column:3}
+  .shell:has(> .layout:not([hidden])) .sidebar > .panel:nth-child(2) {
+    grid-column:1;grid-row:3/5;align-self:start;min-height:0;padding:10px;
+  }
+  .shell:has(> .layout:not([hidden])) .sidebar > .panel:nth-child(3) {
+    grid-column:3;grid-row:3/5;max-height:none;min-height:0;
+    align-self:stretch;padding:10px;
+  }
+  .shell:has(> .layout:not([hidden])) .sidebar .panel-title {flex-wrap:wrap}
+  .shell:has(> .layout:not([hidden])) .panel-title h2 {font-size:13px}
+  .shell:has(> .layout:not([hidden])) .team-name {font-size:13px;white-space:normal}
+  .shell:has(> .layout:not([hidden])) .team-name span {
+    white-space:normal;line-height:1.2;overflow-wrap:anywhere;
+  }
+  .shell:has(> .layout:not([hidden])) :is(.score-number,.solo-score .score-number) {
+    font-size:clamp(25px,3.6dvh,37px);padding-left:5px;
+  }
+  .shell:has(> .layout:not([hidden])) .score-team .score-metrics {
+    margin-top:6px;gap:4px;font-size:11px;
+  }
+  .shell:has(> .layout:not([hidden])) .score-team .score-metrics b {
+    display:block;margin:2px 0 0;font-size:14px;
+  }
+  .shell:has(> .layout:not([hidden])) .round-stats {grid-template-columns:1fr;gap:5px}
+  .shell:has(> .layout:not([hidden])) .round-stat {padding:6px 8px}
+  .shell:has(> .layout:not([hidden])) .round-stat b {font-size:13px}
+  .shell:has(> .layout:not([hidden])) .log li {font-size:12px}
+  .shell:has(> .layout:not([hidden])) .seat {min-width:0;max-width:23%}
+  .shell:has(> .layout:not([hidden])) .seat .avatar {
+    width:clamp(35px,6dvh,59px);height:clamp(35px,6dvh,59px);
+    font-size:clamp(20px,3.7dvh,32px);
+  }
+  .shell:has(> .layout:not([hidden])) .seat-w,
+  .shell:has(> .layout:not([hidden])) .seat-e {gap:3px}
+  .shell:has(> .layout:not([hidden])) .seat-n .opponent-cards {
+    left:calc(100% + 10px);
+  }
+  /* Four independent solo scores remain split between the two side rails. */
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar .solo-score:nth-child(1) {grid-column:1;grid-row:2}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar .solo-score:nth-child(2) {grid-column:3;grid-row:2}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar .solo-score:nth-child(3) {grid-column:1;grid-row:3}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar .solo-score:nth-child(4) {grid-column:3;grid-row:3}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar > .panel:nth-child(2),
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar > .panel:nth-child(3) {grid-row:4}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar .solo-score {padding:7px 9px}
+  .solo-mode .shell:has(> .layout:not([hidden])) .round-stats {grid-template-columns:1fr 1fr}
+  .solo-mode .shell:has(> .layout:not([hidden])) .sidebar > .panel:nth-child(2) {
+    max-height:100%;overflow:auto;
+  }
+}
+@media (min-width:900px) and (min-height:540px) and (max-height:680px) {
+  .shell:has(> .layout:not([hidden])) {--card-h:clamp(78px,16dvh,108px)}
+  .shell:has(> .layout:not([hidden])) .sidebar .score-team {padding:6px 8px}
+  .shell:has(> .layout:not([hidden])) .round-stats {grid-template-columns:1fr 1fr}
+  .shell:has(> .layout:not([hidden])) .round-stat {padding:4px}
+  .shell:has(> .layout:not([hidden])) .seat .avatar {width:32px;height:32px;font-size:20px}
+  .shell:has(> .layout:not([hidden])) .seat-stat {font-size:10px}
+  .shell:has(> .layout:not([hidden])) .opponent-cards {height:18px}
+  .shell:has(> .layout:not([hidden])) .back-mini {width:13px;margin-left:-6px}
+  .shell:has(> .layout:not([hidden])) .back-mini:first-child {margin-left:0}
+  .shell:has(> .layout:not([hidden])) .trick-card {--trick-h:clamp(42px,23cqh,86px)}
+}
+@media (max-width:899px) {
+  .shell:has(> .layout:not([hidden])) {--card-h:clamp(78px,17dvh,135px)}
+}
+@media (max-width:600px) and (orientation:portrait) {
+  .shell:has(> .layout:not([hidden])) {--card-h:clamp(75px,23vw,105px)}
+  .shell:has(> .layout:not([hidden])) .hand-card {
+    --hand-w:min(calc(var(--card-h)*.72),calc((100cqw + 312px)/13));
+    margin-left:clamp(-26px,calc((100cqw - 13 * var(--hand-w))/12),-3px)
+  }
+  .shell:has(> .layout:not([hidden])) .hand-card .corner {font-size:15px}
+  .shell:has(> .layout:not([hidden])) .hand-card .corner small {font-size:12px}
+  .shell:has(> .layout:not([hidden])) .hand-card .pip {font-size:25px}
+  .shell:has(> .layout:not([hidden])) .trick-card .corner {font-size:15px}
+  .shell:has(> .layout:not([hidden])) .trick-card .corner small {font-size:12px}
+  .shell:has(> .layout:not([hidden])) .trick-card.pos1 {left:31%}
+  .shell:has(> .layout:not([hidden])) .trick-card.pos3 {left:69%}
+  .shell:has(> .layout:not([hidden])) .seat {max-width:24%}
+  .shell:has(> .layout:not([hidden])) .seat-n .opponent-cards {left:calc(100% + 5px)}
+}
