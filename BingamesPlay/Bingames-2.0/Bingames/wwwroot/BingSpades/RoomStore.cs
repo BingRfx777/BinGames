@@ -11,7 +11,7 @@ sealed record PlayingCard(string Suit, string Rank, int Value)
 }
 sealed record Move(int Player, PlayingCard Card);
 sealed record RoundScore(int Contract, int Tricks, bool Made, int Over, int NilScore, int Penalty, int Bags, int Delta);
-sealed record Player(string Name, string Token);
+sealed record Player(string Name, string Token, string Avatar = "initial");
 sealed record OpenTable(string Id, string Name, int Players, int Capacity);
 
 sealed class RoomStore
@@ -33,23 +33,24 @@ sealed class RoomStore
                 .ToArray();
         }
     }
-    public object Create(string? name)
+    public object Create(string? name, string? avatar = null)
     {
         lock (gate)
         {
             foreach (var key in rooms.Where(x => DateTime.UtcNow - x.Value.LastActivity > TimeSpan.FromHours(12)).Select(x => x.Key).ToArray()) rooms.Remove(key);
             if (rooms.Count >= 500) throw new RoomError("The server has too many active rooms. Try again later.", 503);
             string playerName = ValidName(name);
+            string playerAvatar = AvatarProfile.Validate(avatar);
             string code;
             do { code = MakeCode(); } while (rooms.ContainsKey(code));
             var room = new GameRoom(code);
             rooms.Add(code, room);
-            return room.AddPlayer(playerName);
+            return room.AddPlayer(playerName, playerAvatar);
         }
     }
-    public object Join(string code, string? name)
+    public object Join(string code, string? name, string? avatar = null)
     {
-        lock (gate) return Find(code).AddPlayer(ValidName(name));
+        lock (gate) return Find(code).AddPlayer(ValidName(name), AvatarProfile.Validate(avatar));
     }
     public object State(string code, string token)
     {
@@ -119,13 +120,13 @@ sealed class GameRoom(string code)
     private void Touch() { revision++; LastActivity = DateTime.UtcNow; }
     private void Log(string message) { logs.Insert(0, message); if (logs.Count > 30) logs.RemoveAt(30); }
 
-    public object AddPlayer(string name)
+    public object AddPlayer(string name, string avatar = "initial")
     {
         if (phase != "lobby") throw new RoomError("This match has already started.");
         int seat = new[] { 0, 2, 1, 3 }.FirstOrDefault(i => players[i] == null, -1);
         if (seat < 0) throw new RoomError("This room is full.");
         string token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
-        players[seat] = new Player(name, token);
+        players[seat] = new Player(name, token, avatar);
         if (host < 0) host = seat;
         Log(name + " joined the table.");
         Touch();
@@ -145,7 +146,7 @@ sealed class GameRoom(string code)
         return new {
             code = Code, tableName = TableName, seat = p, host, revision, phase, round, trickNumber, turn, broken, winningPlayer,
             players = Enumerable.Range(0, 4).Select(i => new {
-                name = Name(i), human = players[i] != null, occupied = players[i] != null || phase != "lobby",
+                name = Name(i), avatar = players[i]?.Avatar ?? "initial", human = players[i] != null, occupied = players[i] != null || phase != "lobby",
                 bid = bids[i], taken = taken[i], cards = hands[i].Count, host = host == i
             }).ToArray(),
             hand = show ? hands[p].ToArray() : Array.Empty<PlayingCard>(),
@@ -165,6 +166,10 @@ sealed class GameRoom(string code)
     {
         switch (action)
         {
+            case "avatar":
+                var profile = players[p] ?? throw new RoomError("Your room session has ended.", 401);
+                players[p] = profile with { Avatar = AvatarProfile.Validate(request.Avatar) };
+                Touch(); break;
             case "start":
                 HostOnly(p);
                 if (phase != "lobby") throw new RoomError("The match has already started.");
