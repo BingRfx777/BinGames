@@ -111,7 +111,7 @@ html[data-table-skin="vegas-red"], [data-skin-id="vegas-red"] {
 .table-option-check {opacity:0;color:#f6d58b;font-size:15px;}
 .table-option[aria-pressed="true"] .table-option-check {opacity:1;}
 .table-preview {
-  position:relative;display:block;width:100%;aspect-ratio:2.25;min-height:32px;
+  position:relative;display:block;width:150%;aspect-ratio:2.25;min-height:32px;
   background:var(--skin-outer);clip-path:var(--skin-outline);
 }
 .table-preview::before {

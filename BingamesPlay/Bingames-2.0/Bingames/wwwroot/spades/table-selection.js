@@ -7,10 +7,11 @@
     { id: "royal-purple", name: "Royal Purple" },
     { id: "classic-green", name: "Classic Green" },
     { id: "black-gold", name: "Black & Gold" },
-    { id: "vegas-red", name: "Vegas Red" }
+    { id: "vegas-red", name: "Vegas Red" },
+    { id: "sapphire-blue", name: "Sapphire Blue" }
   ]);
   const knownSkin = id => skins.find(skin => skin.id === id);
-  const fallback = skins[0];
+  const fallback = knownSkin("classic-green");
   let current = fallback;
   try { current = knownSkin(localStorage.getItem(STORAGE_KEY)) || fallback; }
   catch (_) { /* private browser mode or disabled storage */ }
