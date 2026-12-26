@@ -86,7 +86,7 @@ function accept(s){
 }
 async function enter(path,body){
  if(busy)return;busy=true;error('');updateJoinButton();
- try{const r=await request(path,body,null);setSession({code:r.code,token:r.token});viewRevision=-1;busy=false;accept(r.state);startPolling()}
+ try{const r=await request(path,AvatarProfile.get()==='initial'?body:{...body,avatar:AvatarProfile.get()},null);setSession({code:r.code,token:r.token});viewRevision=-1;busy=false;accept(r.state);startPolling()}
  catch(e){error(e.message);refreshDirectory()}
  finally{busy=false;if(!session)updateJoinButton()}
 }
@@ -159,7 +159,7 @@ function render(){
  $('roomTitle').textContent=s.tableName||'Open table';$('gameTable').textContent=s.tableName||'Multiplayer table';
  if(s.phase==='lobby'){
    TrickAnimation.cancel();
-   RenderCache.write($('roomPlayers'),[0,2,1,3].map(p=>{const u=s.players[p];return '<div class="player-tile"><div class="avatar">'+(u.human?esc(u.name.charAt(0).toUpperCase()):'♠')+'</div><div><b>'+(u.human?esc(u.name)+(p===s.seat?' (You)':''):'Open seat')+'</b><small>'+(u.human?(u.host?'Host':'Player'):'Computer if unfilled')+' · Team '+(p%2+1)+'</small></div></div>'}).join(''));
+   RenderCache.write($('roomPlayers'),[0,2,1,3].map(p=>{const u=s.players[p];return '<div class="player-tile">'+AvatarProfile.markup(u.avatar,u.human?u.name.charAt(0).toUpperCase():'♠')+'<div><b>'+(u.human?esc(u.name)+(p===s.seat?' (You)':''):'Open seat')+'</b><small>'+(u.human?(u.host?'Host':'Player'):'Computer if unfilled')+' · Team '+(p%2+1)+'</small></div></div>'}).join(''));
    const count=s.players.filter(p=>p.human).length;
    $('roomInfo').textContent=count+' of 4 players joined. '+(isHost?'Start whenever you are ready; computers fill open seats.':'Waiting for the host to start the match.');
    $('startRoom').hidden=!isHost;$('startRoom').disabled=busy;
@@ -170,7 +170,7 @@ function render(){
  const motionBefore=motionEnabled&&RenderCache.changed($('trick'),trickMarkup)?TrickAnimation.capture():null;
  $('roundNo').textContent=s.round;$('trickNo').textContent='Trick '+Math.min(13,s.trickNumber)+' of 13';$('ownBid').textContent=bidLabel(me.bid);$('ownTricks').textContent=me.taken;
  $('broken').textContent=s.broken?'Broken':'Unbroken';$('broken').className=s.broken?'on':'';$('lead').textContent=s.trick.length?s.trick[0].card.suit+' '+suitNames[s.trick[0].card.suit]:'—';
- RenderCache.write($('seats'),s.players.map((u,p)=>{const r=seatRelative(p);return '<div class="seat seat-'+seatClass[r]+(s.phase==='play'&&s.turn===p?' active':'')+'"><div class="avatar">'+esc(u.name.charAt(0).toUpperCase())+'</div><div><div class="seat-name">'+esc(u.name)+(r===0?' <span>· You</span>':r===2?' <span>· Partner</span>':'')+'</div><div class="seat-stat">Bid '+bidLabel(u.bid)+' · '+u.taken+' won</div></div>'+(r===0?'':'<div class="opponent-cards" aria-label="'+u.cards+' cards">'+Array.from({length:Math.min(u.cards,8)},()=>'<span class="back-mini"></span>').join('')+'</div>')+'</div>'}).join(''));
+ RenderCache.write($('seats'),s.players.map((u,p)=>{const r=seatRelative(p);return '<div class="seat seat-'+seatClass[r]+(s.phase==='play'&&s.turn===p?' active':'')+'">'+AvatarProfile.markup(u.avatar,u.name.charAt(0).toUpperCase())+'<div><div class="seat-name">'+esc(u.name)+(r===0?' <span>· You</span>':r===2?' <span>· Partner</span>':'')+'</div><div class="seat-stat">Bid '+bidLabel(u.bid)+' · '+u.taken+' won</div></div>'+(r===0?'':'<div class="opponent-cards" aria-label="'+u.cards+' cards">'+Array.from({length:Math.min(u.cards,8)},()=>'<span class="back-mini"></span>').join('')+'</div>')+'</div>'}).join(''));
  const canPlay=s.phase==='play'&&s.turn===s.seat;
  const tableStatus=$('tableStatus');tableStatus.style.display=s.trick.length?'none':'block';
  let title='',sub='';
@@ -205,5 +205,17 @@ function render(){
  RenderCache.write($('log'),s.logs.map(l=>'<li>'+esc(l)+'</li>').join(''));
  if(motionBefore)TrickAnimation.sync(motionBefore);else if(!motionEnabled)TrickAnimation.cancel();
 }
+// Save an avatar using the authenticated room session, without changing the hand.
+AvatarProfile.onSave(async avatar=>{
+ if(busy||dealing)throw new Error('Please wait for the current game action to finish.');
+ if(!session)return;
+ const epoch=sessionEpoch;
+ busy=true;
+ try{
+   const s=await request('/'+session.code+'/avatar',{avatar});
+   if(epoch!==sessionEpoch)throw new Error('Your table changed. Please save again.');
+   busy=false;accept(s);
+ }finally{if(epoch===sessionEpoch)busy=false}
+});
 const stored=getSession();
 if(stored?.code&&stored?.token){setSession(stored);refresh();startPolling()}else {render();startDirectory();}

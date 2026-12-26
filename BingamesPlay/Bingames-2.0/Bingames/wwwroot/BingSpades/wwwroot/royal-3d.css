@@ -176,7 +176,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
   .seat-w{left:9%}.seat-e{right:9%}
   .hand-card{flex-basis:85px}
 }
-@media(max-width:650px){
+@media(max-width:1650px){
   .shell{padding:0 8px 10px}
   .topbar{min-height:64px;gap:8px}.brand-mark{width:43px;height:43px;border-radius:11px;font-size:31px}.brand{font-size:29px}.brand small{font-size:9px;letter-spacing:2px}
   .top-actions{gap:6px}.top-actions .ghost,.top-actions .gold-btn,.table-picker>summary{padding:7px 8px;min-height:34px;font-size:12px}
@@ -229,7 +229,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
     .table-area::before,
     .table-area::after,
     .table-felt {
-        transform: rotateX(60deg);
+        transform: rotateX(90deg);
         transform-origin: center center;
     }
 }
@@ -245,8 +245,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
     }
 
     .table-area .avatar {
-        width: 60px;
-        height: 60px;
+        width: 100px;
+        height: 20px;
         font-size: 33px;
     }
 
@@ -342,13 +342,59 @@ html[data-table-skin] .table-preview {
     html[data-table-skin] .table-preview::after,
     html[data-table-skin] .table-chip::after {
         display: none;
-
     }
-/* Wider 3D table */
-@media (min-width: 1000px) {
-    html[data-table-skin] .shell:has(> .layout:not([hidden])) .table-area::before {
-        transform: perspective(1200px) rotateX(60deg) scaleX(1.15);
-        transform-origin: center center;
-        background-size: contain;
-    }
+/* Reverse player's card arrangement */
+.hand {
+    flex-direction: row-reverse;
 }
+/* Larger playing card symbols */
+.hand-card .pip {
+    font-size: 68px;
+}
+
+.hand-card .corner {
+    font-size: 28px;
+}
+
+    .hand-card .corner small {
+        font-size: 24px;
+    }
+/* Arrange suits with highest cards first */
+.hand {
+    flex-direction: row;
+}
+
+.hand-card[aria-label$="Diamonds"] {
+    order: 1;
+}
+
+.hand-card[aria-label$="Clubs"] {
+    order: 2;
+}
+
+.hand-card[aria-label$="Hearts"] {
+    order: 3;
+}
+
+.hand-card[aria-label$="Spades"] {
+    order: 4;
+}
+
+/* Restore circular player avatars */
+.table-area .seat .avatar {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px;
+    min-height: 80px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    transform: none !important;
+    overflow: hidden;
+}
+
+    .table-area .seat .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }

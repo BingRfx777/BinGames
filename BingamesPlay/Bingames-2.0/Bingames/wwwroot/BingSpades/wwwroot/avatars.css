@@ -1,0 +1,44 @@
+/* Avatar customization is independent of table skins and hand layout. */
+.avatar.avatar-custom,.avatar-profile-preview .avatar {
+  width:var(--avatar-size,clamp(44px,5vw,82px));
+  height:var(--avatar-size,clamp(44px,5vw,82px));
+  aspect-ratio:1; flex-shrink:0; border-radius:50%; overflow:hidden;
+  display:grid; place-items:center; padding:0;
+  color:#fff0bd; font-size:clamp(25px,3vw,45px);
+}
+.avatar.avatar-custom img { width:100%;height:100%;object-fit:cover;display:block;border-radius:50%; }
+.avatar.avatar-custom span {line-height:1;}
+.avatar.avatar-royal {background:radial-gradient(circle at 35% 25%,#a761e8,#401568 72%);}
+.avatar.avatar-gold {background:radial-gradient(circle at 35% 25%,#e9bd68,#794717 72%);}
+.avatar.avatar-emerald {background:radial-gradient(circle at 35% 25%,#3ec394,#064737 72%);}
+.avatar.avatar-sapphire {background:radial-gradient(circle at 35% 25%,#5a9de5,#122c68 72%);}
+.avatar.avatar-ruby {background:radial-gradient(circle at 35% 25%,#ef6682,#6b1027 72%);}
+.avatar.avatar-onyx {background:radial-gradient(circle at 35% 25%,#6e7481,#17171b 72%);}
+.player-tile .avatar.avatar-custom{--avatar-size:48px;font-size:25px;}
+.avatar-profile-button {display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.avatar-profile-button .avatar {--avatar-size:26px;width:26px;height:26px;aspect-ratio:1;font-size:15px;box-shadow:none;border-width:1px;}
+.avatar-profile-dialog {box-sizing:border-box;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:1px solid #d8ae63;border-radius:20px;background:linear-gradient(155deg,#2d1746,#120d1f);color:#f8edf9;box-shadow:0 20px 70px #000b;}
+.avatar-profile-dialog::backdrop {background:#09060ec9;backdrop-filter:blur(4px);}
+.avatar-profile-dialog h2 {font:700 27px Georgia,serif;color:#f4d594;margin:0 0 16px;}
+.avatar-profile-dialog h3 {font-size:13px;margin:14px 0 9px;}
+.avatar-profile-preview {display:grid;justify-items:center;gap:8px;margin:0 0 15px;}
+.avatar-profile-preview .avatar {--avatar-size:96px;font-size:52px;width:96px;height:96px;}
+.avatar-profile-icons {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;}
+.avatar-profile-icons button,.avatar-profile-colors button {border:1px solid #694c7f;background:#22152e;color:#f7e2fd;border-radius:10px;min-height:44px;cursor:pointer;}
+.avatar-profile-icons button {font-size:24px}
+.avatar-profile-icons button[aria-pressed=true],.avatar-profile-colors button[aria-pressed=true]{outline:2px solid #edc675;outline-offset:1px;}
+.avatar-profile-colors {display:flex;gap:6px;flex-wrap:wrap}
+.avatar-profile-colors button {font-size:12px;min-height:34px;padding:6px 9px;}
+.avatar-profile-colors button:disabled {opacity:.45;cursor:default}
+.avatar-profile-upload {display:block;width:100%;margin-top:8px;font:inherit;font-size:12px;}
+.avatar-profile-upload::file-selector-button {padding:8px;border:1px solid #886b9d;border-radius:7px;background:#3b2450;color:#fff;margin-right:8px;}
+.avatar-profile-note {font-size:12px;color:#cdbdd6;margin:8px 0 0;line-height:1.45;}
+.avatar-profile-error {color:#ffafbc;font-size:13px;margin:12px 0 0;min-height:1em;}
+.avatar-profile-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}
+@media(max-width:650px){
+  .avatar-profile-button{font-size:11px!important;gap:4px;padding:6px!important}
+  .avatar-profile-button .avatar{display:none}
+  .avatar-profile-dialog{padding:17px}
+  .avatar-profile-icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .avatar.avatar-custom{--avatar-size:42px;font-size:24px}
+}
