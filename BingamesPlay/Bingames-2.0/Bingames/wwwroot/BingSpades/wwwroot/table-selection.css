@@ -1,0 +1,141 @@
+/* BingSpades table selection. Keep this stylesheet AFTER styles.css and modes.css. */
+:root {
+  --skin-outer:linear-gradient(140deg,#e7c88b 0%,#79522f 17%,#f8dda1 42%,#76502d 62%,#dfb973 79%,#9e703e);
+  --skin-inner:linear-gradient(135deg,#301d38,#8e6a38 48%,#34203e);
+  --skin-felt:radial-gradient(ellipse at 50% 43%,#765491 0%,#573b70 43%,#302040 100%);
+  --skin-watermark:#eed39c15;
+  --skin-accent:#d3b378;
+  --skin-color:#674778;
+  --skin-outline:polygon(14% 0%,86% 0%,100% 25%,100% 75%,86% 100%,14% 100%,0% 75%,0% 25%);
+}
+
+/* Classic Green — textured forest felt and polished walnut rail. */
+html[data-table-skin="classic-green"], [data-skin-id="classic-green"] {
+  --skin-outer:linear-gradient(145deg,#b27c45 0%,#573722 17%,#d09b5e 43%,#492a19 70%,#80512e);
+  --skin-inner:linear-gradient(145deg,#282017,#c39b56 50%,#312318);
+  --skin-felt:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 43%,#37845c,#1c6342 51%,#10412c);
+  --skin-watermark:#e1f5d81b;
+  --skin-accent:#d2ac6f;
+  --skin-color:#286546;
+}
+/* Black & Gold — charcoal felt, champagne-gold metal. */
+html[data-table-skin="black-gold"], [data-skin-id="black-gold"] {
+  --skin-outer:linear-gradient(140deg,#ffeab3,#a37737 21%,#f1cd79 40%,#825923 62%,#ffe4a0 80%,#b58841);
+  --skin-inner:linear-gradient(145deg,#15151a,#6e512e 48%,#0d0d10 82%);
+  --skin-felt:radial-gradient(ellipse at 50% 43%,#4a4a55,#28282e 55%,#121217);
+  --skin-watermark:#f5d99416;
+  --skin-accent:#edcb7e;
+  --skin-color:#33343c;
+}
+/* Vegas Red — burgundy felt and warm mahogany rail. */
+html[data-table-skin="vegas-red"], [data-skin-id="vegas-red"] {
+  --skin-outer:linear-gradient(140deg,#d7a260,#69341f 20%,#b97b43 48%,#55291d 75%,#c99b5d);
+  --skin-inner:linear-gradient(135deg,#3f171d,#b1864e 48%,#37191a);
+  --skin-felt:repeating-linear-gradient(135deg,#fff8e703 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 43%,#aa394e,#7e213c 52%,#431326);
+  --skin-watermark:#ffe8b91c;
+  --skin-accent:#e0ba7e;
+  --skin-color:#862840;
+}
+/* Specify Royal Purple on preview buttons even when another skin is selected. */
+[data-skin-id="royal-purple"] {
+  --skin-outer:linear-gradient(140deg,#e7c88b 0%,#79522f 17%,#f8dda1 42%,#76502d 62%,#dfb973 79%,#9e703e);
+  --skin-inner:linear-gradient(135deg,#301d38,#8e6a38 48%,#34203e);
+  --skin-felt:radial-gradient(ellipse at 50% 43%,#765491 0%,#573b70 43%,#302040 100%);
+  --skin-watermark:#eed39c15;
+  --skin-accent:#d3b378;
+  --skin-color:#674778;
+}
+/* Only table surfaces change. Player, scoring, and hand layout are unchanged. */
+.shell:has(> .layout:not([hidden])) .table-area::before {
+  background:var(--skin-outer); clip-path:var(--skin-outline);
+}
+.shell:has(> .layout:not([hidden])) .table-felt {
+  background:var(--skin-inner); clip-path:var(--skin-outline);
+}
+.shell:has(> .layout:not([hidden])) .table-felt::before {
+  background:var(--skin-felt); clip-path:var(--skin-outline);
+}
+.shell:has(> .layout:not([hidden])) .table-felt::after { color:var(--skin-watermark); }
+/* Update the miniature illustration shown on the mode-selection page. */
+.mini-table {
+  background:var(--skin-felt);
+  border-color:var(--skin-accent);
+}
+
+/* Visible selector in the header, before play and during the game. */
+.topbar:has(.table-picker) {position:relative;z-index:9;}
+.table-picker {
+  position:relative;flex-shrink:0;color:var(--cream);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.table-picker > summary {
+  display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;
+  border:1px solid #765b83;border-radius:9px;padding:8px 11px;
+  background:linear-gradient(145deg,#31213c,#21152c);
+  min-height:36px;font-size:13px;white-space:nowrap;user-select:none;
+}
+.table-picker > summary::-webkit-details-marker {display:none;}
+.table-picker > summary:hover,.table-picker[open] > summary {border-color:#e0be87;}
+.table-picker > summary:focus-visible,.table-option:focus-visible {
+  outline:2px solid #f6e3ae;outline-offset:3px;
+}
+.table-chip {
+  width:25px;height:16px;display:inline-block;flex:none;
+  background:var(--skin-outer);clip-path:var(--skin-outline);position:relative;
+}
+.table-chip::after {
+  content:"";position:absolute;inset:2px;clip-path:var(--skin-outline);
+  background:var(--skin-felt);
+}
+.table-picker-label {font-weight:700;color:var(--gold);}
+.table-current {color:#f2e6fb;}
+.table-caret {font-size:12px;color:#d7c1e5;}
+.table-picker[open] .table-caret {transform:rotate(180deg);}
+.table-picker-menu {
+  position:absolute;right:0;top:calc(100% + 8px);z-index:30;
+  width:min(340px,calc(100vw - 24px));padding:12px;
+  border:1px solid #987755;border-radius:14px;
+  background:linear-gradient(145deg,#30203c,#1c1327);
+  box-shadow:0 18px 50px #0009;
+}
+.table-picker-menu h2 {font-size:14px;color:var(--gold);margin:0 0 9px;}
+.table-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.table-option {
+  color:#f8efff;background:#190f25;border:1px solid #634a72;
+  border-radius:9px;padding:8px;min-width:0;
+  display:flex;flex-direction:column;gap:7px;text-align:left;
+}
+.table-option:hover {background:#30203f;border-color:#c5a175;}
+.table-option[aria-pressed="true"] {border-color:#e3bf82;box-shadow:inset 0 0 0 1px #e3bf82;}
+.table-option-label {display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;font-weight:700;white-space:normal;}
+.table-option-check {opacity:0;color:#f6d58b;font-size:15px;}
+.table-option[aria-pressed="true"] .table-option-check {opacity:1;}
+.table-preview {
+  position:relative;display:block;width:150%;aspect-ratio:2.25;min-height:32px;
+  background:var(--skin-outer);clip-path:var(--skin-outline);
+}
+.table-preview::before {
+  content:"";position:absolute;inset:3px;background:var(--skin-inner);
+  clip-path:var(--skin-outline);
+}
+.table-preview::after {
+  content:"♠";position:absolute;inset:5px;display:grid;place-items:center;
+  background:var(--skin-felt);clip-path:var(--skin-outline);
+  color:var(--skin-watermark);font:32px Georgia,serif;
+}
+@media (max-width:950px) {
+  .table-picker > summary {padding:7px 9px;font-size:12px;gap:5px;}
+  .table-current {max-width:100px;overflow:hidden;text-overflow:ellipsis;}
+}
+@media (max-width:680px) {
+  .table-current {display:none;}
+  .table-picker > summary {min-height:32px;padding:6px 8px;}
+  .table-chip {width:19px;height:13px;}
+  .table-picker-menu {position:fixed;left:auto;right:12px;top:58px;max-height:calc(100dvh - 78px);overflow:auto;}
+  .shell:has(> .layout:not([hidden])) .topbar:has(.table-picker) {gap:6px;}
+  .shell:has(> .layout:not([hidden])) .top-actions:has(.table-picker) {flex-wrap:wrap;justify-content:flex-end;gap:4px;min-width:0;}
+}
+@media (max-width:460px) {
+  .shell:has(> .layout:not([hidden])) .topbar:has(.table-picker) {height:auto;flex:0 0 auto;flex-wrap:wrap;}
+  .shell:has(> .layout:not([hidden])) .top-actions:has(.table-picker) {margin-left:0;}
+}

@@ -1,0 +1,58 @@
+/* BingSpades: use the actual 2400 x 1350 transparent table artwork.
+   Paste this entire file at the END of royal-3d.css. */
+html[data-table-skin="royal-purple"], [data-skin-id="royal-purple"] {
+    --table-image: url("images/tables/royal-purple.png");
+}
+html[data-table-skin="classic-green"], [data-skin-id="classic-green"] {
+    --table-image: url("images/tables/emerald-green.png");
+}
+html[data-table-skin="black-gold"], [data-skin-id="black-gold"] {
+    --table-image: url("images/tables/black-gold.png");
+}
+html[data-table-skin="vegas-red"], [data-skin-id="vegas-red"] {
+    --table-image: url("images/tables/vegas-red.png");
+}
+html[data-table-skin="sapphire-blue"], [data-skin-id="sapphire-blue"] {
+    --table-image: url("images/tables/sapphire-blue.png");
+    --skin-felt: radial-gradient(ellipse,#2155ac,#101c49);
+    --skin-accent: #d3b378;
+    --skin-color: #1b377a;
+}
+/* The PNG already has perspective and its own frame, rail and logo. */
+html[data-table-skin] .layout .table-area {
+    perspective: none;
+    background: none;
+}
+html[data-table-skin] .shell:has(> .layout:not([hidden])) .table-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    background: var(--table-image) center center / contain no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+html[data-table-skin] .layout .table-area::after,
+html[data-table-skin] .layout .table-felt,
+html[data-table-skin] .layout .table-emblem {
+    display: none;
+}
+/* Show the same artwork in the table picker. */
+html[data-table-skin] .table-preview,
+html[data-table-skin] .table-chip {
+    background: var(--table-image) center center / contain no-repeat;
+    border-radius: 0;
+    clip-path: none;
+}
+html[data-table-skin] .table-preview {
+    aspect-ratio: 16 / 9;
+}
+html[data-table-skin] .table-preview::before,
+html[data-table-skin] .table-preview::after,
+html[data-table-skin] .table-chip::after {
+    display: none;
+}
